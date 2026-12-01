@@ -1,219 +1,73 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pioneer 11 - Pioneer Fantasy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pi Network Official SDK for Ads & Auth -->
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <style>
-    body { background-color: #130524; color: #ffffff; font-family: system-ui, -apple-system, sans-serif; }
-    .gold-text { background: linear-gradient(to right, #fde047, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .gold-btn { background: linear-gradient(to right, #f59e0b, #eab308); color: #000; font-weight: 800; }
-    .purple-card { background: linear-gradient(145deg, #270c47, #1b0733); border: 1px solid rgba(168, 85, 247, 0.35); }
-  </style>
-</head>
-<body class="pb-24">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pioneer 11 - Pioneer Fantasy & Live Trading</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background-color: #100821; color: #ffffff; padding-bottom: 70px; }
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-20 bg-gradient-to-r from-[#2c0954] via-[#4c138c] to-[#2c0954] border-b border-amber-400/40 px-4 py-3 flex justify-between items-center shadow-xl">
-    <div class="flex items-center gap-2.5">
-      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 p-0.5 shadow-md">
-        <div class="w-full h-full bg-[#1b0733] rounded-full flex items-center justify-center font-black text-amber-400 text-sm">P11</div>
-      </div>
-      <div>
-        <h1 class="font-black text-lg leading-none gold-text tracking-wide">PIONEER 11</h1>
-        <span class="text-[10px] text-purple-200 tracking-widest uppercase">Pioneer Fantasy</span>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <!-- Rewarded Ad Button (+$0.50 Bonus) -->
-      <button onclick="watchRewardedAd()" class="bg-purple-800 hover:bg-purple-700 border border-amber-400/60 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-amber-300 shadow">
-        🎬 +$0.50 Ad
-      </button>
-      <div class="text-right">
-        <div class="bg-[#160529] border border-amber-400/50 px-3 py-1 rounded-full text-xs font-bold text-amber-300">
-          $<span id="wallet-usd">50.00</span>
-        </div>
-        <div class="text-[10px] text-purple-300 mt-0.5">≈ <span id="wallet-pi">1000</span> π</div>
-      </div>
-    </div>
-  </header>
+  /* Glossy Header & Winged P11 Logo */
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: linear-gradient(180deg, #27134d 0%, #170b30 100%); border-bottom: 1px solid #4c2889; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-emblem { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9333ea, #3b0764); border: 2px solid #f5b921; box-shadow: 0 0 14px rgba(168, 85, 247, 0.7), inset 0 0 8px rgba(245, 185, 33, 0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .logo-emblem span { font-weight: 900; font-size: 16px; color: #f5b921; text-shadow: 0 1px 4px #000; letter-spacing: -0.5px; }
+  .logo-wings { font-size: 8px; color: #e9d5ff; letter-spacing: 1px; margin-top: -2px; }
+  .brand-text h1 { font-size: 17px; font-weight: 900; background: linear-gradient(90deg, #fde047, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px; }
+  .brand-text p { font-size: 9px; color: #d8b4fe; letter-spacing: 1.5px; font-weight: 700; }
 
-  <!-- Live Score Ticker (Ready for Live API) -->
-  <div class="bg-[#1e0838] border-b border-purple-700/50 px-4 py-2 flex items-center justify-between text-xs">
-    <div class="flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-      <span class="font-bold text-amber-400">LIVE:</span>
-      <span id="live-score-text" class="font-semibold text-white">IND 178/3 (17.4 Ov) vs AUS</span>
-    </div>
-    <span id="crr-text" class="text-[10px] bg-purple-900 px-2 py-0.5 rounded text-purple-200">CRR: 10.07</span>
-  </div>
+  .header-right { display: flex; align-items: center; gap: 6px; }
+  .ad-btn { background: linear-gradient(135deg, #7e22ce, #581c87); border: 1px solid #c084fc; color: #fff; padding: 6px 9px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
+  .wallet-box { text-align: right; cursor: pointer; }
+  .wallet-usd { background: #140a26; border: 1px solid #f5b921; color: #f5b921; padding: 4px 9px; border-radius: 14px; font-weight: 800; font-size: 12px; }
+  .wallet-pi { font-size: 10px; color: #c4b5fd; margin-top: 2px; }
 
-  <!-- Navigation Tabs -->
-  <div class="flex bg-[#20093b] border-b border-purple-800/60 text-xs font-bold">
-    <button onclick="switchView('matches')" id="tab-matches" class="flex-1 py-3 border-b-2 border-amber-400 text-amber-400">MATCHES</button>
-    <button onclick="switchView('contests')" id="tab-contests" class="flex-1 py-3 text-purple-300">MY LIVE TRADES (<span id="active-count">0</span>)</button>
-  </div>
+  /* Live Score Ticker */
+  .ticker { background: #1f103b; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; border-bottom: 1px solid #3b1e6d; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; background: #ff3b5c; border-radius: 50%; margin-right: 5px; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+  .crr-badge { background: #581c87; padding: 2px 8px; border-radius: 6px; font-weight: 700; color: #f3e8ff; border: 1px solid #9333ea; }
 
-  <!-- Main Container -->
-  <main class="max-w-md mx-auto p-4">
+  /* Main Navigation Tabs */
+  .main-tabs { display: flex; background: #160b2b; border-bottom: 1px solid #3b1e6d; position: sticky; top: 0; z-index: 20; }
+  .main-tab { flex: 1; text-align: center; padding: 12px 6px; font-size: 12px; font-weight: 800; color: #9c88c4; cursor: pointer; border-bottom: 3px solid transparent; }
+  .main-tab.active { color: #f5b921; border-bottom-color: #f5b921; background: rgba(126, 34, 206, 0.15); }
 
-    <!-- VIEW 1: UPCOMING & LIVE MATCHES -->
-    <div id="view-matches">
-      <div class="bg-gradient-to-r from-purple-700 via-fuchsia-700 to-amber-600 rounded-xl p-4 mb-4 shadow-lg border border-amber-300/30">
-        <span class="bg-black/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded">LIVE CASH-OUT & REWARDS</span>
-        <h2 class="text-lg font-extrabold mt-1">Play & Trade Your Team Live!</h2>
-        <p class="text-xs text-purple-100">80% Prize Pool • Exit anytime during live match</p>
-      </div>
+  /* Promo Banner */
+  .banner { margin: 14px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #6b21a8 0%, #9333ea 50%, #d97706 100%); box-shadow: 0 6px 20px rgba(107, 33, 168, 0.5); border: 1px solid rgba(255,255,255,0.2); }
+  .banner-tag { display: inline-block; background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; margin-bottom: 6px; color: #fde047; }
+  .banner h2 { font-size: 18px; margin-bottom: 4px; }
+  .banner p { font-size: 12px; color: #f3e8ff; }
 
-      <div id="match-list" class="space-y-4"></div>
-    </div>
+  /* Sport Filters */
+  .sport-filters { display: flex; gap: 8px; padding: 0 14px 12px; overflow-x: auto; }
+  .sport-btn { background: #21113d; border: 1px solid #4c2889; color: #d8b4fe; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .sport-btn.active { background: #f5b921; color: #100821; border-color: #f5b921; }
 
-    <!-- VIEW 2: TEAM BUILDER & CONTEST SLABS -->
-    <div id="view-builder" class="hidden">
-      <div class="purple-card p-3 rounded-xl mb-3 flex justify-between items-center">
-        <button onclick="switchView('matches')" class="text-xs text-amber-400 font-bold">← Back</button>
-        <div class="text-center">
-          <div id="builder-title" class="font-bold text-sm">IND vs AUS</div>
-          <div class="text-[11px] text-purple-300">Selected: <span id="selected-count" class="text-amber-400 font-bold">0</span>/11</div>
-        </div>
-        <div class="text-xs font-bold text-amber-300">100 Cr</div>
-      </div>
+  /* Match Cards */
+  .match-list { padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+  .match-card { background: #1a0e33; border: 1px solid #3f2175; border-radius: 14px; padding: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .match-top { display: flex; justify-content: space-between; font-size: 11px; color: #c4b5fd; margin-bottom: 10px; border-bottom: 1px solid #2e1757; padding-bottom: 6px; }
+  .status-live { color: #ff4d6d; font-weight: 800; }
+  .status-upcoming { color: #4ade80; font-weight: 800; }
+  .teams-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .team { display: flex; flex-direction: column; align-items: center; width: 34%; }
+  .team-flag { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #4c1d95, #2e1065); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; margin-bottom: 5px; border: 1.5px solid #a855f7; color: #fde047; }
+  .team-name { font-size: 12px; font-weight: 800; text-align: center; }
+  .vs-box { text-align: center; width: 32%; }
+  .vs-text { font-size: 11px; font-weight: 900; color: #a78bfa; }
+  .time-text { font-size: 11px; color: #f5b921; margin-top: 3px; font-weight: 700; }
+  .match-bottom { display: flex; justify-content: space-between; align-items: center; background: #120924; padding: 9px 11px; border-radius: 10px; border: 1px solid #2b1652; }
+  .prize-info { font-size: 11px; color: #d8b4fe; }
+  .prize-info span { color: #f5b921; font-weight: 800; display: block; font-size: 12px; }
+  .join-btn { background: linear-gradient(135deg, #f5b921, #d97706); color: #100821; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 900; font-size: 12px; cursor: pointer; }
 
-      <!-- Contest Entry Slab Selector ($1, $5, $10) -->
-      <div class="purple-card p-3 rounded-xl mb-3">
-        <div class="text-xs font-bold text-purple-200 mb-2">Select Entry Fee (USD / Pi Equivalent):</div>
-        <div class="grid grid-cols-3 gap-2 text-center text-xs">
-          <button onclick="selectSlab(1)" id="slab-1" class="slab-btn border border-amber-400 bg-purple-800/80 py-2 rounded-lg font-bold">
-            $1 <span class="block text-[10px] text-amber-300">(20 π)</span>
-          </button>
-          <button onclick="selectSlab(5)" id="slab-5" class="slab-btn border border-purple-700 bg-[#18062e] py-2 rounded-lg font-bold">
-            $5 <span class="block text-[10px] text-amber-300">(100 π)</span>
-          </button>
-          <button onclick="selectSlab(10)" id="slab-10" class="slab-btn border border-purple-700 bg-[#18062e] py-2 rounded-lg font-bold">
-            $10 <span class="block text-[10px] text-amber-300">(200 π)</span>
-          </button>
-        </div>
-        <div class="mt-2 text-[11px] text-purple-300 flex justify-between">
-          <span>Prize Pool: 80%</span>
-          <span>Platform Profit: 15% + 5% Cashout</span>
-        </div>
-      </div>
-
-      <!-- Player Selection List -->
-      <div id="player-list" class="space-y-2 mb-4"></div>
-
-      <button id="join-contest-btn" onclick="joinContest()" disabled class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-purple-950 text-purple-500 cursor-not-allowed">
-        SELECT 11 PLAYERS TO JOIN ($1)
-      </button>
-    </div>
-
-    <!-- VIEW 3: MY CONTESTS & LIVE CASH-OUT TRADING -->
-    <div id="view-contests" class="hidden space-y-4">
-      <div class="purple-card p-3 rounded-xl text-xs text-purple-200">
-        💡 <strong class="text-amber-400">Live Trading Mode:</strong> Match ke dauran points badhne par Cash-Out value badhegi. Aap kabhi bhi profit book karke bahar nikal sakte hain.
-      </div>
-      <div id="active-contests-list" class="space-y-3"></div>
-    </div>
-
-  </main>
-
-  <script>
-    // 1. Initialize Pi SDK (Set sandbox: false when live on Mainnet)
-    if (window.Pi) {
-      Pi.init({ version: "2.0", sandbox: true });
-    }
-
-    const PI_RATE = 0.05; // 1 Pi = $0.05
-    let walletUSD = 50.00;
-    let platformRevenueUSD = 0.00; // Tracks 15% Contest Fee + 5% Cashout Fee
-    let lastAdTime = 0; // Cooldown timer for Pi Ad Network safety
-
-    let selectedMatch = null;
-    let selectedPlayers = [];
-    let selectedEntry = 1;
-    let activeContests = [];
-    let runs = 178, wickets = 3, balls = 106;
-
-    // Optional: Connect Real Live Score API Key Here (e.g., CricAPI)
-    const CRIC_API_KEY = ""; // Apni API key yahan daalne par live data aayega
-
-    const matches = [
-      { id: 1, series: "T20 World Cup • LIVE", t1: "IND", t2: "AUS", pool: "$1,000", status: "In Play" },
-      { id: 2, series: "Premier League", t1: "MCI", t2: "ARS", pool: "$500", status: "Starts in 2h" },
-      { id: 3, series: "Pro Kabaddi", t1: "PUN", t2: "JAI", pool: "$250", status: "Starts in 5h" }
-    ];
-
-    const players = [
-      { id: 1, name: "V. Kohli (C)", team: "IND", role: "BAT", cr: 10.5 },
-      { id: 2, name: "R. Sharma", team: "IND", role: "BAT", cr: 10.0 },
-      { id: 3, name: "J. Bumrah", team: "IND", role: "BOWL", cr: 9.5 },
-      { id: 4, name: "H. Pandya", team: "IND", role: "AR", cr: 9.5 },
-      { id: 5, name: "S. Yadav", team: "IND", role: "BAT", cr: 9.5 },
-      { id: 6, name: "R. Pant", team: "IND", role: "WK", cr: 9.0 },
-      { id: 7, name: "T. Head", team: "AUS", role: "BAT", cr: 10.0 },
-      { id: 8, name: "G. Maxwell", team: "AUS", role: "AR", cr: 9.0 },
-      { id: 9, name: "P. Cummins", team: "AUS", role: "BOWL", cr: 9.0 },
-      { id: 10, name: "M. Starc", team: "AUS", role: "BOWL", cr: 9.0 },
-      { id: 11, name: "A. Carey", team: "AUS", role: "WK", cr: 8.5 },
-      { id: 12, name: "A. Zampa", team: "AUS", role: "BOWL", cr: 8.5 }
-    ];
-
-    // 2. Pi Ad Network: Rewarded Ad (+$0.50 Bonus)
-    async function watchRewardedAd() {
-      const now = Date.now();
-      if (now - lastAdTime < 30000) {
-        return alert("Kripya agli Ad dekhne se pehle 30 second intezar karein.");
-      }
-      lastAdTime = now;
-
-      if (window.Pi && Pi.Ads) {
-        try {
-          const isReady = await Pi.Ads.isAdReady("rewarded");
-          if (!isReady.ready) await Pi.Ads.requestAd("rewarded");
-          const res = await Pi.Ads.showAd("rewarded");
-          if (res.result === "AD_REWARDED") {
-            walletUSD += 0.50;
-            updateWalletUI();
-            alert("Badhai ho! Ad dekhne par $0.50 (10 π) bonus aapke wallet mein jod diya gaya hai.");
-          }
-        } catch (err) {
-          // Fallback simulation in normal browser
-          walletUSD += 0.50;
-          updateWalletUI();
-          alert("Demo Ad Complete! +$0.50 Bonus added (Pi Browser mein asli Pi Ad chalegi).");
-        }
-      } else {
-        walletUSD += 0.50;
-        updateWalletUI();
-        alert("Demo Ad Complete! +$0.50 Bonus added.");
-      }
-    }
-
-    // 3. Pi Ad Network: Interstitial Ad (Between Contest Join / Cash-Out)
-    async function triggerInterstitialAd() {
-      const now = Date.now();
-      if (now - lastAdTime < 45000) return; // Safe cooldown gap
-      lastAdTime = now;
-
-      if (window.Pi && Pi.Ads) {
-        try {
-          const isReady = await Pi.Ads.isAdReady("interstitial");
-          if (!isReady.ready) await Pi.Ads.requestAd("interstitial");
-          await Pi.Ads.showAd("interstitial");
-        } catch (e) {
-          console.log("Interstitial ad skipped in non-Pi browser");
-        }
-      }
-    }
-
-    function updateWalletUI() {
-      document.getElementById('wallet-usd').innerText = walletUSD.toFixed(2);
-      document.getElementById('wallet-pi').innerText = Math.round(walletUSD / PI_RATE);
-    }
-
-    function renderMatches() {
-      const container = document.getElementById('match-
+  /* Full 11-Player Team Builder Modal */
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 3, 18, 0.94); z-index: 100; overflow-y: auto; padding: 14px; }
+  .modal-content { background: #1a0e33; border: 1px solid #6b21a8; border-radius: 16px; padding: 15px; max-width: 500px; margin: 0 auto; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #3b1e6d; padding-bottom: 8px; }
+  .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+  .team-counter { background: #28154d; padding: 8px 12px; border-radius: 10px; display: flex; justify-content: space
 
