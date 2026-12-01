@@ -1,73 +1,502 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pioneer 11 - Pioneer Fantasy & Live Trading</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background-color: #100821; color: #ffffff; padding-bottom: 70px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pioneer 11 - Pioneer Fantasy & Live Trading</title>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <style>
+        :root {
+            --bg-dark: #12091c;
+            --header-bg: #1e0f2e;
+            --purple-main: #7b2cbf;
+            --purple-glow: #b5179e;
+            --gold: #ffb703;
+            --card-bg: #ffffff;
+            --page-bg: #f3f4f8;
+            --text-dark: #1a1a2e;
+            --text-muted: #6c757d;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--page-bg); color: var(--text-dark); padding-bottom: 75px; max-width: 480px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 25px rgba(0,0,0,0.15); }
+        
+        /* Top Header */
+        .top-header { background: linear-gradient(135deg, #160824, #2b0f47); color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(181,23,158,0.4); }
+        .brand-box { display: flex; align-items: center; gap: 8px; }
+        .brand-title { font-size: 16px; font-weight: 800; background: linear-gradient(90deg, #fff, #e0aaff, #ffb703); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.4px; }
+        .brand-sub { font-size: 9px; color: #d8b4fe; display: block; letter-spacing: 1px; text-transform: uppercase; }
+        .wallet-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,183,3,0.5); border-radius: 20px; padding: 4px 10px; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--gold); cursor: pointer; }
+        .wallet-btn { background: linear-gradient(135deg, #ff6b00, #ff9e00); border: none; color: #fff; border-radius: 12px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-  /* Glossy Header & Winged P11 Logo */
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: linear-gradient(180deg, #27134d 0%, #170b30 100%); border-bottom: 1px solid #4c2889; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .logo-emblem { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #9333ea, #3b0764); border: 2px solid #f5b921; box-shadow: 0 0 14px rgba(168, 85, 247, 0.7), inset 0 0 8px rgba(245, 185, 33, 0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .logo-emblem span { font-weight: 900; font-size: 16px; color: #f5b921; text-shadow: 0 1px 4px #000; letter-spacing: -0.5px; }
-  .logo-wings { font-size: 8px; color: #e9d5ff; letter-spacing: 1px; margin-top: -2px; }
-  .brand-text h1 { font-size: 17px; font-weight: 900; background: linear-gradient(90deg, #fde047, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px; }
-  .brand-text p { font-size: 9px; color: #d8b4fe; letter-spacing: 1.5px; font-weight: 700; }
+        /* Main Category Strip (Fantasy / Live Trading / Predict / Games) */
+        .mode-strip { background: #1c0c2e; display: flex; justify-content: space-around; padding: 8px 4px; border-bottom: 2px solid #2e144d; }
+        .mode-item { color: #b8a3cc; font-size: 12px; font-weight: 600; text-align: center; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .mode-item.active { color: #fff; background: linear-gradient(135deg, rgba(123,44,191,0.55), rgba(181,23,158,0.4)); border-bottom: 2px solid var(--gold); }
+        .mode-icon { font-size: 16px; }
 
-  .header-right { display: flex; align-items: center; gap: 6px; }
-  .ad-btn { background: linear-gradient(135deg, #7e22ce, #581c87); border: 1px solid #c084fc; color: #fff; padding: 6px 9px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
-  .wallet-box { text-align: right; cursor: pointer; }
-  .wallet-usd { background: #140a26; border: 1px solid #f5b921; color: #f5b921; padding: 4px 9px; border-radius: 14px; font-weight: 800; font-size: 12px; }
-  .wallet-pi { font-size: 10px; color: #c4b5fd; margin-top: 2px; }
+        /* Promo Banner + Ad Slot */
+        .promo-banner { margin: 10px 12px; background: linear-gradient(135deg, #240046, #5a189a, #9d4edd); border-radius: 12px; padding: 12px 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(90,24,154,0.3); border: 1px solid rgba(255,183,3,0.35); }
+        .promo-banner h4 { color: var(--gold); font-size: 13px; margin-bottom: 3px; }
+        .promo-banner p { font-size: 11px; color: #f3e8ff; }
+        .ad-watch-btn { background: var(--gold); color: #1a0929; border: none; padding: 7px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; white-space: nowrap; }
 
-  /* Live Score Ticker */
-  .ticker { background: #1f103b; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; border-bottom: 1px solid #3b1e6d; }
-  .live-dot { display: inline-block; width: 8px; height: 8px; background: #ff3b5c; border-radius: 50%; margin-right: 5px; animation: pulse 1.2s infinite; }
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
-  .crr-badge { background: #581c87; padding: 2px 8px; border-radius: 6px; font-weight: 700; color: #f3e8ff; border: 1px solid #9333ea; }
+        /* Sport Tabs */
+        .sport-tabs { background: #fff; display: flex; border-bottom: 1px solid #e5e7eb; padding: 0 10px; }
+        .sport-tab { flex: 1; text-align: center; padding: 11px 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; }
+        .sport-tab.active { color: var(--purple-main); border-bottom-color: var(--purple-main); }
 
-  /* Main Navigation Tabs */
-  .main-tabs { display: flex; background: #160b2b; border-bottom: 1px solid #3b1e6d; position: sticky; top: 0; z-index: 20; }
-  .main-tab { flex: 1; text-align: center; padding: 12px 6px; font-size: 12px; font-weight: 800; color: #9c88c4; cursor: pointer; border-bottom: 3px solid transparent; }
-  .main-tab.active { color: #f5b921; border-bottom-color: #f5b921; background: rgba(126, 34, 206, 0.15); }
+        /* Filter Pills */
+        .filter-row { display: flex; gap: 14px; padding: 10px 14px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+        .filter-pill { cursor: pointer; padding-bottom: 3px; }
+        .filter-pill.active { color: var(--red); border-bottom: 2px solid var(--red); }
 
-  /* Promo Banner */
-  .banner { margin: 14px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #6b21a8 0%, #9333ea 50%, #d97706 100%); box-shadow: 0 6px 20px rgba(107, 33, 168, 0.5); border: 1px solid rgba(255,255,255,0.2); }
-  .banner-tag { display: inline-block; background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; margin-bottom: 6px; color: #fde047; }
-  .banner h2 { font-size: 18px; margin-bottom: 4px; }
-  .banner p { font-size: 12px; color: #f3e8ff; }
+        /* Live Score Strip */
+        .live-score-bar { margin: 0 12px 10px; background: #190b28; color: #fff; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-left: 4px solid #22c55e; }
+        .live-dot { display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 5px; animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-  /* Sport Filters */
-  .sport-filters { display: flex; gap: 8px; padding: 0 14px 12px; overflow-x: auto; }
-  .sport-btn { background: #21113d; border: 1px solid #4c2889; color: #d8b4fe; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .sport-btn.active { background: #f5b921; color: #100821; border-color: #f5b921; }
+        /* Match Cards */
+        .match-list { padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
+        .match-card { background: var(--card-bg); border-radius: 14px; padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e9ecef; cursor: pointer; transition: transform 0.15s; }
+        .match-card:active { transform: scale(0.985); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); border-bottom: 1px solid #f1f3f5; padding-bottom: 7px; margin-bottom: 10px; font-weight: 600; }
+        .toss-tag { color: #0284c7; background: #e0f2fe; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+        .card-mid { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .teams-col { display: flex; flex-direction: column; gap: 8px; }
+        .team-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+        .team-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; }
+        .time-col { text-align: right; }
+        .countdown { color: var(--red); font-weight: 800; font-size: 13px; }
+        .match-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .card-bot { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+        .prize-tag { color: #b45309; display: flex; align-items: center; gap: 5px; }
+        .trade-badge { background: linear-gradient(135deg, #7b2cbf, #b5179e); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; }
 
-  /* Match Cards */
-  .match-list { padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
-  .match-card { background: #1a0e33; border: 1px solid #3f2175; border-radius: 14px; padding: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-  .match-top { display: flex; justify-content: space-between; font-size: 11px; color: #c4b5fd; margin-bottom: 10px; border-bottom: 1px solid #2e1757; padding-bottom: 6px; }
-  .status-live { color: #ff4d6d; font-weight: 800; }
-  .status-upcoming { color: #4ade80; font-weight: 800; }
-  .teams-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .team { display: flex; flex-direction: column; align-items: center; width: 34%; }
-  .team-flag { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #4c1d95, #2e1065); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; margin-bottom: 5px; border: 1.5px solid #a855f7; color: #fde047; }
-  .team-name { font-size: 12px; font-weight: 800; text-align: center; }
-  .vs-box { text-align: center; width: 32%; }
-  .vs-text { font-size: 11px; font-weight: 900; color: #a78bfa; }
-  .time-text { font-size: 11px; color: #f5b921; margin-top: 3px; font-weight: 700; }
-  .match-bottom { display: flex; justify-content: space-between; align-items: center; background: #120924; padding: 9px 11px; border-radius: 10px; border: 1px solid #2b1652; }
-  .prize-info { font-size: 11px; color: #d8b4fe; }
-  .prize-info span { color: #f5b921; font-weight: 800; display: block; font-size: 12px; }
-  .join-btn { background: linear-gradient(135deg, #f5b921, #d97706); color: #100821; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 900; font-size: 12px; cursor: pointer; }
+        /* Trading & Predictions Section */
+        .section-box { padding: 12px; display: none; }
+        .section-box.active { display: block; }
+        .trade-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
+        .trade-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--purple-main); margin-bottom: 6px; }
+        .trade-q { font-size: 14px; font-weight: 700; margin-bottom: 12px; line-height: 1.4; }
+        .trade-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-yes { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 10px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .btn-no { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 10px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .position-card { background: #1e0f2e; color: #fff; border-radius: 12px; padding: 12px; margin-top: 10px; }
+        .exit-btn { background: var(--gold); color: #12091c; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; margin-top: 8px; }
 
-  /* Full 11-Player Team Builder Modal */
-  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 3, 18, 0.94); z-index: 100; overflow-y: auto; padding: 14px; }
-  .modal-content { background: #1a0e33; border: 1px solid #6b21a8; border-radius: 16px; padding: 15px; max-width: 500px; margin: 0 auto; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #3b1e6d; padding-bottom: 8px; }
-  .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
-  .team-counter { background: #28154d; padding: 8px 12px; border-radius: 10px; display: flex; justify-content: space
+        /* Ad Revenue Banner */
+        .mid-ad-strip { margin: 12px; background: #fff3cd; border: 1px dashed #f59e0b; border-radius: 10px; padding: 10px; text-align: center; font-size: 11px; color: #92400e; }
+
+        /* Modal for Team Creation & Contests */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200; align-items: flex-end; justify-content: center; }
+        .modal.open { display: flex; }
+        .modal-sheet { background: #fff; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 16px; max-height: 88vh; overflow-y: auto; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
+        .player-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border: 1px solid #eee; border-radius: 10px; margin-bottom: 8px; }
+        .player-row.selected { border-color: var(--purple-main); background: #f3e8ff; }
+        .select-btn { background: var(--purple-main); color: #fff; border: none; padding: 5px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .primary-action { width: 100%; background: linear-gradient(135deg, #7b2cbf, #b5179e); color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+
+        /* Bottom Navigation */
+        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #e5e7eb; z-index: 150; }
+        .nav-item { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); cursor: pointer; flex: 1; }
+        .nav-item.active { color: var(--purple-main); }
+        .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header with Custom Winged P11 SVG Logo & Pi Wallet -->
+    <div class="top-header">
+        <div class="brand-box">
+            <svg width="42" height="42" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="p11Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e0aaff"/>
+                        <stop offset="50%" stop-color="#9d4edd"/>
+                        <stop offset="100%" stop-color="#5a189a"/>
+                    </linearGradient>
+                    <linearGradient id="goldWing" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ffb703"/>
+                        <stop offset="100%" stop-color="#fb8500"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="#160824" stroke="url(#goldWing)" stroke-width="4"/>
+                <path d="M12 45 Q28 30 42 42 Q26 44 16 55 Z" fill="url(#goldWing)"/>
+                <path d="M88 45 Q72 30 58 42 Q74 44 84 55 Z" fill="url(#goldWing)"/>
+                <polygon points="50,18 76,34 72,72 50,86 28,72 24,34" fill="url(#p11Grad)" stroke="#fff" stroke-width="2"/>
+                <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="900" font-family="Arial">P11</text>
+            </svg>
+            <div>
+                <div class="brand-title">PIONEER 11</div>
+                <span class="brand-sub">Pioneer Fantasy</span>
+            </div>
+        </div>
+        <div class="wallet-pill" onclick="addPiBalance()">
+            <span>π <span id="piBalance">12.50</span></span>
+            <button class="wallet-btn">+ Add</button>
+        </div>
+    </div>
+
+    <!-- Top Mode Switcher (Screenshot Style) -->
+    <div class="mode-strip">
+        <div class="mode-item active" onclick="switchTopMode('fantasy', this)"><span class="mode-icon">🏏</span>Fantasy</div>
+        <div class="mode-item" onclick="switchTopMode('trading', this)"><span class="mode-icon">📈</span>Live Trade</div>
+        <div class="mode-item" onclick="switchTopMode('predictions', this)"><span class="mode-icon">🎯</span>Predict</div>
+        <div class="mode-item" onclick="switchTopMode('rewards', this)"><span class="mode-icon">🎁</span>Ad Rewards</div>
+    </div>
+
+    <!-- Champions Club & Rewarded Ad Banner -->
+    <div class="promo-banner">
+        <div>
+            <h4>CHAMPIONS CLUB • PIONEER 11</h4>
+            <p>Watch Ad for +0.25 π Bonus &amp; Free Entry Pass</p>
+        </div>
+        <button class="ad-watch-btn" onclick="watchRewardedAd('Entry Bonus')">▶ Watch Ad</button>
+    </div>
+
+    <!-- HOME / FANTASY VIEW -->
+    <div id="view-fantasy" class="section-box active" style="padding:0;">
+        <!-- Live Score Bar -->
+        <div class="live-score-bar">
+            <div><span class="live-dot"></span><strong>LIVE:</strong> IND 184/3 (18.2 Ov) vs AUS</div>
+            <div style="color:#ffb703;font-weight:700;">CRR: 10.03</div>
+        </div>
+
+        <!-- Sport Categories (Cricket / Football / Kabaddi) -->
+        <div class="sport-tabs">
+            <div class="sport-tab active" onclick="filterSport('cricket', this)">🏏 Cricket</div>
+            <div class="sport-tab" onclick="filterSport('football', this)">⚽ Football</div>
+            <div class="sport-tab" onclick="filterSport('kabaddi', this)">🤼 Kabaddi</div>
+        </div>
+
+        <!-- Sub Filters -->
+        <div class="filter-row">
+            <div class="filter-pill active" onclick="filterSub('all', this)">Recommended</div>
+            <div class="filter-pill" onclick="filterSub('soon', this)">Starting Soon</div>
+            <div class="filter-pill" onclick="filterSub('popular', this)">Popular</div>
+        </div>
+
+        <!-- Match Cards Container -->
+        <div class="match-list" id="matchListContainer"></div>
+
+        <!-- Mid-Session Ad Placement -->
+        <div class="mid-ad-strip">
+            📢 <strong>Sponsored Ad Slot:</strong> Trade live match outcomes &amp; exit anytime!
+            <button onclick="watchRewardedAd('Mid-Session Boost')" style="margin-left:6px;background:#d97706;color:#fff;border:none;padding:3px 8px;border-radius:5px;font-weight:700;cursor:pointer;">Claim +0.10 π</button>
+        </div>
+    </div>
+
+    <!-- LIVE TRADING VIEW (Entry & Mid-Match Exit System) -->
+    <div id="view-trading" class="section-box">
+        <h3 style="margin-bottom:10px;font-size:15px;">📈 Live Match Opinion &amp; Squad Trading</h3>
+        <div id="tradingQuestions"></div>
+        <h4 style="margin:14px 0 8px;font-size:14px;">⚡ Active Positions (Exit Anytime Mid-Match)</h4>
+        <div id="activePositionsList">
+            <p style="font-size:12px;color:#6c757d;">Abhi koi active trade nahi hai. Upar YES ya NO par click karke entry lein.</p>
+        </div>
+    </div>
+
+    <!-- PREDICTIONS VIEW -->
+    <div id="view-predictions" class="section-box">
+        <h3 style="margin-bottom:10px;font-size:15px;">🎯 Quick Match Predictions ($ / π)</h3>
+        <div class="trade-card">
+            <div class="trade-header"><span>ODI • SA vs BAN</span><span>Pool: 520 π ($150)</span></div>
+            <div class="trade-q">Kya South Africa pehle 10 overs mein 60+ runs banayegi?</div>
+            <div class="trade-btns">
+                <button class="btn-yes" onclick="placeTrade('SA 60+ Runs in 10 Ov', 'YES', 1.5, 2.1)">YES (1.5 π → 2.1 π)</button>
+                <button class="btn-no" onclick="placeTrade('SA 60+ Runs in 10 Ov', 'NO', 1.5, 2.3)">NO (1.5 π → 2.3 π)</button>
+            </div>
+        </div>
+        <div class="trade-card">
+            <div class="trade-header"><span>Football • Premier League</span><span>Pool: 340 π ($100)</span></div>
+            <div class="trade-q">Kya Arsenal vs Chelsea match mein 2.5 se zyada goals honge?</div>
+            <div class="trade-btns">
+                <button class="btn-yes" onclick="placeTrade('ARS vs CHE Over 2.5 Goals', 'YES', 2.0, 3.4)">YES (2.0 π → 3.4 π)</button>
+                <button class="btn-no" onclick="placeTrade('ARS vs CHE Over 2.5 Goals', 'NO', 2.0, 2.9)">NO (2.0 π → 2.9 π)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY MATCHES & REWARDS VIEW -->
+    <div id="view-mymatches" class="section-box">
+        <h3 style="margin-bottom:10px;font-size:15px;">🏟️ My Joined Contests &amp; Teams</h3>
+        <div id="joinedMatchesList">
+            <p style="font-size:12px;color:#6c757d;">Abhi tak koi contest join nahi kiya hai. Home par jakar match chunein.</p>
+        </div>
+    </div>
+
+    <div id="view-rewards" class="section-box">
+        <h3 style="margin-bottom:10px;font-size:15px;">🎁 Ad Revenue &amp; Pioneer Rewards</h3>
+        <div class="trade-card">
+            <p style="font-size:13px;margin-bottom:10px;">Har rewarded video ad dekhne par aapke wallet mein turant Pi bonus add hota hai:</p>
+            <button class="primary-action" onclick="watchRewardedAd('Daily Bonus Ad')">▶ Watch Full Rewarded Ad (+0.25 π)</button>
+        </div>
+    </div>
+
+    <!-- Team Creation & Contest Modal -->
+    <div class="modal" id="matchModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <div>
+                    <h4 id="modalMatchTitle">SA vs BAN</h4>
+                    <span id="modalMatchSub" style="font-size:11px;color:#6c757d;">Select 5 Star Players • Entry: 1.0 π</span>
+                </div>
+                <button onclick="closeModal()" style="border:none;background:#eee;padding:5px 10px;border-radius:8px;font-weight:700;cursor:pointer;">✕</button>
+            </div>
+            <div id="playerList"></div>
+            <button class="primary-action" onclick="confirmContestJoin()">Join Contest (1.0 π) &amp; Enter Live Trade</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Home / Predictions / My Matches / Rewards) -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchBottomNav('fantasy', this)"><span class="nav-icon">🏆</span>Home</div>
+        <div class="nav-item" onclick="switchBottomNav('trading', this)"><span class="nav-icon">📊</span>Live Trade</div>
+        <div class="nav-item" onclick="switchBottomNav('mymatches', this)"><span class="nav-icon">🏟️</span>My Matches</div>
+        <div class="nav-item" onclick="switchBottomNav('rewards', this)"><span class="nav-icon">🪙</span>Rewards</div>
+    </div>
+
+    <script>
+        // Pi SDK Initialization
+        if (window.Pi) {
+            try { Pi.init({ version: "2.0", sandbox: true }); } catch (e) {}
+        }
+
+        let balance = 12.50;
+        let currentSport = 'cricket';
+        let selectedMatch = null;
+        let selectedPlayers = [];
+        let activePositions = [];
+        let joinedContests = [];
+
+        const matchesData = [
+            { id: 1, sport: 'cricket', tag: 'soon', league: 'ODI • BAN in SA, 3rd ODI', toss: 'BAN Bats first', t1: 'SA', t1Name: 'South Africa', t1Color: '#15803d', t2: 'BAN', t2Name: 'Bangladesh', t2Color: '#dc2626', seconds: 1272, time: '1:30 PM', prize: '520 π ($150+)', players: ['Q. de Kock (WK)', 'H. Klaasen (BAT)', 'A. Markram (AR)', 'K. Rabada (BOWL)', 'Shakib Al Hasan (AR)', 'Taskin Ahmed (BOWL)'] },
+            { id: 2, sport: 'cricket', tag: 'popular', league: 'T20 • WBBL, 2026', toss: 'MR-W Bats first', t1: 'MR-W', t1Name: 'Melbourne Renegades', t1Color: '#b91c1c', t2: 'BH-W', t2Name: 'Brisbane Heat', t2Color: '#0284c7', seconds: 1872, time: '1:40 PM', prize: '335 π ($100+)', players: ['H. Matthews (AR)', 'G. Harris (BAT)', 'J. Jonassen (AR)', 'S. Molineux (BOWL)', 'G. Redmayne (WK)', 'N. Hancock (BOWL)'] },
+            { id: 3, sport: 'cricket', tag: 'popular', league: 'T20 • ILT20, 2026', toss: 'Lineups Out Soon', t1: 'GG', t1Name: 'Gulf Giants', t1Color: '#d97706', t2: 'SW', t2Name: 'Sharjah Warriorz', t2Color: '#4338ca', seconds: 24660, time: '8:00 PM', prize: '410 π ($125+)', players: ['J. Vince (BAT)', 'C. Lynn (BAT)', 'J. Overton (AR)', 'A. Zampa (BOWL)', 'N. Pooran (WK)', 'M. Jawadullah (BOWL)'] },
+            { id: 4, sport: 'football', tag: 'soon', league: 'Premier League • Matchweek 14', toss: 'Confirmed XI', t1: 'ARS', t1Name: 'Arsenal FC', t1Color: '#dc2626', t2: 'CHE', t2Name: 'Chelsea FC', t2Color: '#1d4ed8', seconds: 3400, time: '9:30 PM', prize: '600 π ($180+)', players: ['B. Saka (FWD)', 'M. Odegaard (MID)', 'C. Palmer (MID)', 'W. Saliba (DEF)', 'D. Raya (GK)', 'N. Jackson (FWD)'] },
+            { id: 5, sport: 'football', tag: 'popular', league: 'La Liga • Spain', toss: 'Lineups Out', t1: 'RMA', t1Name: 'Real Madrid', t1Color: '#4f46e5', t2: 'FCB', t2Name: 'FC Barcelona', t2Color: '#991b1b', seconds: 7200, time: '11:00 PM', prize: '850 π ($250+)', players: ['Vini Jr (FWD)', 'J. Bellingham (MID)', 'L. Yamal (FWD)', 'R. Lewandowski (FWD)', 'A. Rudiger (DEF)', 'T. Courtois (GK)'] },
+            { id: 6, sport: 'kabaddi', tag: 'soon', league: 'Pro Kabaddi League • 2026', toss: 'Starting 7 Out', t1: 'PAT', t1Name: 'Patna Pirates', t1Color: '#16a34a', t2: 'JAI', t2Name: 'Jaipur Pink Panthers', t2Color: '#db2777', seconds: 2100, time: '8:30 PM', prize: '290 π ($85+)', players: ['Devank (RAID)', 'Arjun Deshwal (RAID)', 'Ankit (DEF)', 'Ankush (DEF)', 'Shubham Shinde (DEF)', 'Reza Mirbagheri (AR)'] }
+        ];
+
+        const tradeMarkets = [
+            { id: 'T1', match: 'SA vs BAN • Live Trade', q: 'SA will win the 3rd ODI against BAN?', yesPrice: 1.40, yesReturn: 1.95, noPrice: 1.40, noReturn: 2.35 },
+            { id: 'T2', match: 'IND vs AUS • Live Session', q: 'India total score 200+ in 20 overs?', yesPrice: 1.00, yesReturn: 1.65, noPrice: 1.00, noReturn: 2.10 },
+            { id: 'T3', match: 'ARS vs CHE • Football Trade', q: 'Arsenal to score first goal in 1st Half?', yesPrice: 1.50, yesReturn: 2.40, noPrice: 1.50, noReturn: 2.05 }
+        ];
+
+        function updateBalanceUI() {
+            document.getElementById('piBalance').innerText = balance.toFixed(2);
+        }
+
+        function formatCountdown(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            return h > 0 ? `${h}h : ${m}m : ${s}s` : `${m}m : ${s}s`;
+        }
+
+        function renderMatches(subFilter = 'all') {
+            const container = document.getElementById('matchListContainer');
+            const filtered = matchesData.filter(m => m.sport === currentSport && (subFilter === 'all' || m.tag === subFilter));
+            container.innerHTML = filtered.map(m => `
+                <div class="match-card" onclick="openMatchModal(${m.id})">
+                    <div class="card-top">
+                        <span>${m.league} ›</span>
+                        <span class="toss-tag">${m.toss}</span>
+                    </div>
+                    <div class="card-mid">
+                        <div class="teams-col">
+                            <div class="team-row"><span class="team-badge" style="background:${m.t1Color}">${m.t1}</span> ${m.t1Name}</div>
+                            <div class="team-row"><span class="team-badge" style="background:${m.t2Color}">${m.t2}</span> ${m.t2Name}</div>
+                        </div>
+                        <div class="time-col">
+                            <div class="countdown" data-sec="${m.seconds}">${formatCountdown(m.seconds)}</div>
+                            <div class="match-time">${m.time}</div>
+                        </div>
+                    </div>
+                    <div class="card-bot">
+                        <div class="prize-tag">🏆 MEGA ${m.prize}</div>
+                        <div class="trade-badge">⚡ Fantasy + Live Trade</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Live Countdown Tick
+        setInterval(() => {
+            matchesData.forEach(m => { if (m.seconds > 0) m.seconds--; });
+            document.querySelectorAll('.countdown').forEach((el, idx) => {
+                let s = parseInt(el.getAttribute('data-sec')) - 1;
+                if (s >= 0) {
+                    el.setAttribute('data-sec', s);
+                    el.innerText = formatCountdown(s);
+                }
+            });
+        }, 1000);
+
+        function filterSport(sport, el) {
+            currentSport = sport;
+            document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            renderMatches();
+        }
+
+        function filterSub(tag, el) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            renderMatches(tag);
+        }
+
+        function switchTopMode(viewName, el) {
+            document.querySelectorAll('.mode-item').forEach(m => m.classList.remove('active'));
+            el.classList.add('active');
+            showSection(viewName);
+        }
+
+        function switchBottomNav(viewName, el) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+            showSection(viewName);
+        }
+
+        function showSection(name) {
+            document.querySelectorAll('.section-box').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('view-' + name);
+            if (target) target.classList.add('active');
+        }
+
+        // Open Team & Contest Modal
+        function openMatchModal(id) {
+            selectedMatch = matchesData.find(m => m.id === id);
+            selectedPlayers = [];
+            document.getElementById('modalMatchTitle').innerText = `${selectedMatch.t1} vs ${selectedMatch.t2} (${selectedMatch.league})`;
+            document.getElementById('playerList').innerHTML = selectedMatch.players.map((p, i) => `
+                <div class="player-row" id="prow-${i}">
+                    <strong>${p}</strong>
+                    <button class="select-btn" onclick="togglePlayer(${i}, '${p}')">+ Select</button>
+                </div>
+            `).join('');
+            document.getElementById('matchModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('matchModal').classList.remove('open');
+        }
+
+        function togglePlayer(idx, name) {
+            const row = document.getElementById('prow-' + idx);
+            if (selectedPlayers.includes(name)) {
+                selectedPlayers = selectedPlayers.filter(p => p !== name);
+                row.classList.remove('selected');
+            } else {
+                if (selectedPlayers.length >= 5) return alert('Maximum 5 star players select karein!');
+                selectedPlayers.push(name);
+                row.classList.add('selected');
+            }
+        }
+
+        function confirmContestJoin() {
+            if (selectedPlayers.length < 3) return alert('Kam se kam 3 players select karein!');
+            if (balance < 1.0) return alert('Wallet mein Pi balance kam hai!');
+            balance -= 1.0;
+            updateBalanceUI();
+            joinedContests.push({
+                match: `${selectedMatch.t1} vs ${selectedMatch.t2}`,
+                league: selectedMatch.league,
+                players: selectedPlayers.join(', ')
+            });
+            renderJoinedContests();
+            closeModal();
+            alert(`Contest Joined! 1.0 π entry fee deduct hui. Aapki team "${selectedMatch.t1} vs ${selectedMatch.t2}" mein live hai.`);
+        }
+
+        function renderJoinedContests() {
+            const box = document.getElementById('joinedMatchesList');
+            box.innerHTML = joinedContests.map(c => `
+                <div class="trade-card">
+                    <div class="trade-header"><span>${c.league}</span><span style="color:#16a34a;">● LIVE CONTEST</span></div>
+                    <div style="font-weight:700;margin-bottom:5px;">${c.match}</div>
+                    <div style="font-size:12px;color:#555;">Squad: ${c.players}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Live Trading System
+        function renderTradeMarkets() {
+            document.getElementById('tradingQuestions').innerHTML = tradeMarkets.map(t => `
+                <div class="trade-card">
+                    <div class="trade-header"><span>${t.match}</span><span>Mid-Match Exit Open</span></div>
+                    <div class="trade-q">${t.q}</div>
+                    <div class="trade-btns">
+                        <button class="btn-yes" onclick="placeTrade('${t.q}', 'YES', ${t.yesPrice}, ${t.yesReturn})">YES • ${t.yesPrice} π (Win ${t.yesReturn} π)</button>
+                        <button class="btn-no" onclick="placeTrade('${t.q}', 'NO', ${t.noPrice}, ${t.noReturn})">NO • ${t.noPrice} π (Win ${t.noReturn} π)</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function placeTrade(question, side, entryCost, targetWin) {
+            if (balance < entryCost) return alert('Insufficient Pi balance!');
+            balance -= entryCost;
+            updateBalanceUI();
+            const exitValue = +(entryCost * 1.18).toFixed(2); // Live profit exit simulation
+            activePositions.push({ id: Date.now(), question, side, entryCost, exitValue, targetWin });
+            renderActivePositions();
+            alert(`Trade Entered (${side}) for ${entryCost} π! Aap kabhi bhi mid-match Exit karke profit book kar sakte hain.`);
+        }
+
+        function renderActivePositions() {
+            const box = document.getElementById('activePositionsList');
+            if (!activePositions.length) {
+                box.innerHTML = '<p style="font-size:12px;color:#6c757d;">Abhi koi active trade nahi hai.</p>';
+                return;
+            }
+            box.innerHTML = activePositions.map(pos => `
+                <div class="position-card">
+                    <div style="font-size:11px;color:#e0aaff;">Position: <strong>${pos.side}</strong> | Entry: ${pos.entryCost} π</div>
+                    <div style="font-size:13px;font-weight:700;margin:4px 0;">${pos.question}</div>
+                    <div style="font-size:12px;color:#4ade80;">Current Live Cashout Value: <strong>${pos.exitValue} π</strong></div>
+                    <button class="exit-btn" onclick="exitTrade(${pos.id})">⚡ Exit Now &amp; Book ${pos.exitValue} π</button>
+                </div>
+            `).join('');
+        }
+
+        function exitTrade(id) {
+            const idx = activePositions.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const pos = activePositions[idx];
+            balance += pos.exitValue;
+            updateBalanceUI();
+            activePositions.splice(idx, 1);
+            renderActivePositions();
+            alert(`Mid-Match Exit Successful! ${pos.exitValue} π aapke wallet mein credit ho gaye hain.`);
+        }
+
+        // Rewarded Ad & Pi Wallet Top-up
+        function watchRewardedAd(source) {
+            alert(`Playing Rewarded Ad (${source})... 3 seconds mein reward credit hoga.`);
+            setTimeout(() => {
+                balance += 0.25;
+                updateBalanceUI();
+                alert('Reward Credited! +0.25 π aapke Pioneer 11 wallet mein jod diye gaye hain.');
+            }, 1200);
+        }
+
+        function addPiBalance() {
+            if (window.Pi) {
+                Pi.authenticate(['payments'], function() {}).catch(() => {});
+            }
+            balance += 5.00;
+            updateBalanceUI();
+            alert('+5.00 Testnet π wallet mein add ho gaye hain!');
+        }
+
+        renderMatches();
+        renderTradeMarkets();
+    </script>
+</body>
+</html>
 
