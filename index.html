@@ -846,14 +846,50 @@
             }, 1000);
         }
 
-        function addPiBalance() {
-            if (window.Pi) {
-                Pi.authenticate(['payments'], function() {}).catch(() => {});
+       async function addPiBalance() {
+    if (!window.Pi) {
+        alert("कृपया इसे Pi Browser में खोलें!");
+        return;
+    }
+    try {
+        await Pi.authenticate(['payments'], function(payment) {});
+
+        Pi.createPayment({
+            amount: 5.00,
+            memo: "Add 5.00 Testnet Pi to Pioneer 11",
+            metadata: { app: "Pioneer11" }
+        }, {
+            onReadyForServerApproval: function(paymentId) {
+                fetch('https://pioneer11-backend.onrender.com/approve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ paymentId })
+                });
+            },
+            onReadyForServerCompletion: function(paymentId, txid) {
+                fetch('https://pioneer11-backend.onrender.com/complete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ paymentId, txid })
+                }).then(() => {
+                    balance += 5.00;
+                    updateBalanceUI();
+                    alert('+5.00 Testnet π wallet mein add ho gaye hain!');
+                });
+            },
+            onCancel: function(paymentId) {
+                alert('Payment cancel ho gaya hai.');
+            },
+            onError: function(error, payment) {
+                alert('Payment error: ' + error.message);
             }
-            balance += 5.00;
-            updateBalanceUI();
-            alert('+5.00 Testnet π wallet mein add ho gaye hain!');
-        }
+        });
+    } catch (err) {
+        alert('Error: ' + err.message);
+    }
+}
+
+ 
 
         renderMatches();
         renderPredictionMarkets();
