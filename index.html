@@ -6,11 +6,10 @@
   <title>Pioneer 11 - Live Score, 3-Day Schedule & Trading</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: #0b0f19; color: #f1f5f9; padding-bottom: 85px; }
     header { background: linear-gradient(135deg, #4c1d95, #1e1b4b); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #7c3aed; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35); }
     
-    /* Animated Logo */
     .logo-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-orb {
       width: 38px; height: 38px; border-radius: 50%;
@@ -21,23 +20,24 @@
     .logo-inner {
       width: 30px; height: 30px; border-radius: 50%; background: #0f172a;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 15px; color: #fbbf24;
+      font-weight: 900; font-size: 14px; color: #fbbf24;
       animation: counterSpin 4s linear infinite;
     }
     .brand-text {
-      font-size: 19px; font-weight: 900; letter-spacing: 1px;
+      font-size: 18px; font-weight: 900; letter-spacing: 1px;
       background: linear-gradient(90deg, #fbbf24, #ffffff, #38bdf8, #fbbf24);
       background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmerText 3s linear infinite;
     }
     @keyframes spinGlow { 100% { transform: rotate(360deg); } }
     @keyframes counterSpin { 100% { transform: rotate(-360deg); } }
-    @keyframes pulseBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes pulseBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     @keyframes shimmerText { to { background-position: 200% center; } }
 
     .wallet-box { display: flex; gap: 8px; align-items: center; }
     .badge { background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
     .btn { background: #f59e0b; color: #000; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .btn:active { opacity: 0.85; }
     .btn-purple { background: #7c3aed; color: #fff; }
     .btn-green { background: #10b981; color: #fff; }
     .btn-red { background: #ef4444; color: #fff; }
@@ -55,19 +55,19 @@
     @keyframes blink { 50% { opacity: 0.2; } }
     .teams { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
     .score-ticker { background: #0f172a; padding: 10px; border-radius: 8px; font-size: 13px; color: #38bdf8; margin-bottom: 10px; border-left: 3px solid #10b981; }
-    .ball-feed { font-size: 11px; color: #94a3b8; margin-top: 4px; display: flex; justify-content: space-between; }
+    .ball-feed { font-size: 11px; color: #94a3b8; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .player-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0f172a; border-radius: 8px; margin-bottom: 6px; border: 1px solid #1e293b; }
+    .player-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0f172a; border-radius: 8px; margin-bottom: 6px; border: 1px solid #1e293b; cursor: pointer; }
     .player-row.selected { border-color: #10b981; background: #064e3b44; }
     .role-tag { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #334155; color: #e2e8f0; margin-right: 6px; }
     .cvc-btn { padding: 4px 8px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 11px; cursor: pointer; margin-left: 4px; }
     .cvc-btn.active { background: #fbbf24; color: #000; font-weight: 800; border-color: #fbbf24; }
     .trade-box { background: #0f172a; padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #334155; }
     .status-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e1b4b; padding: 10px 16px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #4c1d95; z-index: 99; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; margin-bottom: 10px; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     .modal-card { background: #1e293b; border: 1px solid #7c3aed; border-radius: 14px; padding: 16px; width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; }
   </style>
 </head>
@@ -85,16 +85,20 @@
 
   <div class="container">
     <!-- MAIN NAVIGATION -->
-    <div class="tabs">
-      <div class="tab active" onclick="switchTab('matches', this)">🏏 Live & 3-Day</div>
-      <div class="tab" onclick="switchTab('squad', this)">👥 Squad (11)</div>
-      <div class="tab" onclick="switchTab('contests', this)">🏆 Contests</div>
-      <div class="tab" onclick="switchTab('mycontests', this)">📊 My Live</div>
-      <div class="tab" onclick="switchTab('trade', this)">📈 Trade</div>
+    <div class="tabs" id="mainNavTabs">
+      <div class="tab active" data-tab="matches" onclick="switchTab('matches')">🏏 Live & 3-Day</div>
+      <div class="tab" data-tab="squad" onclick="switchTab('squad')">👥 Squad (11)</div>
+      <div class="tab" data-tab="contests" onclick="switchTab('contests')">🏆 Contests</div>
+      <div class="tab" data-tab="mycontests" onclick="switchTab('mycontests')">📊 My Live</div>
+      <div class="tab" data-tab="trade" onclick="switchTab('trade')">📈 Trade</div>
     </div>
 
     <!-- MATCHES & 3-DAY SCHEDULE TAB -->
     <div id="tab-matches">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:12px;color:#94a3b8;" id="apiSyncBadge">🔄 Syncing Live Scores...</span>
+        <button class="btn btn-blue" style="padding:5px 10px;font-size:11px;" onclick="syncLiveCricketAPI()">Refresh Live</button>
+      </div>
       <div class="day-pills">
         <div class="day-pill active" onclick="filterDay('ALL', this)">All (3 Days)</div>
         <div class="day-pill" onclick="filterDay('TODAY', this)">Today</div>
@@ -107,8 +111,8 @@
       <div class="card">
         <h4 style="margin-bottom:8px;color:#fbbf24;">➕ Naya Match Schedule Jodein</h4>
         <div class="grid-2">
-          <input type="text" id="newTeamA" placeholder="Team A (e.g. IND)" />
-          <input type="text" id="newTeamB" placeholder="Team B (e.g. SL)" />
+          <input type="text" id="newTeamA" placeholder="Team A (e.g. AUS)" />
+          <input type="text" id="newTeamB" placeholder="Team B (e.g. NZ)" />
         </div>
         <select id="newMatchDay">
           <option value="TODAY">Day 1: Today (Live)</option>
@@ -126,12 +130,12 @@
           <strong id="squadMatchTitle">IND-A vs ENG-A</strong>
           <span class="badge" id="selectedCount">0 / 11 Selected</span>
         </div>
-        <div class="tabs" style="margin-bottom:10px;">
-          <div class="tab active" onclick="filterRole('ALL', this)">ALL (22)</div>
-          <div class="tab" onclick="filterRole('WK', this)">WK</div>
-          <div class="tab" onclick="filterRole('BAT', this)">BAT</div>
-          <div class="tab" onclick="filterRole('AR', this)">AR</div>
-          <div class="tab" onclick="filterRole('BOWL', this)">BOWL</div>
+        <div class="tabs" id="roleFilterTabs" style="margin-bottom:10px;">
+          <div class="tab active" data-role="ALL" onclick="filterRole('ALL')">ALL (22)</div>
+          <div class="tab" data-role="WK" onclick="filterRole('WK')">WK</div>
+          <div class="tab" data-role="BAT" onclick="filterRole('BAT')">BAT</div>
+          <div class="tab" data-role="AR" onclick="filterRole('AR')">AR</div>
+          <div class="tab" data-role="BOWL" onclick="filterRole('BOWL')">BOWL</div>
         </div>
         <div id="playerList"></div>
         <button class="btn btn-green" style="width:100%;margin-top:10px;" onclick="saveSquad()">Save Team & Join Contest</button>
@@ -155,7 +159,7 @@
       </div>
       <div class="card" style="text-align:center;">
         <h4 style="margin-bottom:6px;color:#38bdf8;">🎁 Free Test-π Kamayein</h4>
-        <button class="btn btn-green" onclick="watchRewardedAd()">Watch Ad (+0.50 π)</button>
+        <button class="btn btn-green" id="adBtn" onclick="watchRewardedAd()">Watch Pi Ad (+0.50 π)</button>
       </div>
     </div>
 
@@ -190,25 +194,104 @@
   </div>
 
   <div class="status-bar">
-    <span>🟢 Server: pioneer11-backend.onrender.com</span>
+    <span id="serverStatus">🟡 Connecting: pioneer11-backend.onrender.com</span>
     <span id="userDisplay">Guest</span>
   </div>
 
   <script>
     const BACKEND_URL = "https://pioneer11-backend.onrender.com";
     let piUser = null;
-    let walletBalance = 10.00;
+    let walletBalance = parseFloat(localStorage.getItem("p11_wallet")) || 10.00;
     let currentDayFilter = "ALL";
     let currentRoleFilter = "ALL";
     let activeMatchId = 1;
     let captainId = null;
     let viceCaptainId = null;
-    let joinedContests = [];
+    let joinedContests = JSON.parse(localStorage.getItem("p11_contests") || "[]");
+    let useLiveApiData = false;
 
-    try { Pi.init({ version: "2.0", sandbox: true }); } catch (e) {}
+    try {
+      if (window.Pi) Pi.init({ version: "2.0", sandbox: true });
+    } catch (e) {}
 
-    // 3-Day Real & Live Match Schedule
-    const matches = [
+    // 1. TEAM-SPECIFIC ROSTERS (11 Players per Team = 22 Players per Match)
+    const teamRosters = {
+      "IND-A": [
+        { name: "R. Ghosh", role: "WK", pts: 92 }, { name: "D. Jurel", role: "WK", pts: 84 },
+        { name: "S. Verma", role: "BAT", pts: 108 }, { name: "R. Gaikwad", role: "BAT", pts: 102 }, { name: "S. Sudharsan", role: "BAT", pts: 95 },
+        { name: "N. Reddy", role: "AR", pts: 99 }, { name: "A. Sharma", role: "AR", pts: 94 }, { name: "R. Parag", role: "AR", pts: 89 },
+        { name: "M. Kumar", role: "BOWL", pts: 91 }, { name: "Y. Dayal", role: "BOWL", pts: 88 }, { name: "R. Bishnoi", role: "BOWL", pts: 96 }
+      ],
+      "ENG-A": [
+        { name: "J. Cox", role: "WK", pts: 85 }, { name: "O. Robinson", role: "WK", pts: 78 },
+        { name: "W. Smeed", role: "BAT", pts: 91 }, { name: "B. McKinney", role: "BAT", pts: 83 }, { name: "D. Mousley", role: "BAT", pts: 87 },
+        { name: "J. Bethell", role: "AR", pts: 104 }, { name: "S. Hain", role: "AR", pts: 86 }, { name: "G. Hill", role: "AR", pts: 81 },
+        { name: "J. Turner", role: "BOWL", pts: 93 }, { name: "S. Mahmood", role: "BOWL", pts: 90 }, { name: "J. Hull", role: "BOWL", pts: 84 }
+      ],
+      "IND-U19": [
+        { name: "K. Kamalini", role: "WK", pts: 88 }, { name: "B. Kesari", role: "WK", pts: 76 },
+        { name: "G. Trisha", role: "BAT", pts: 114 }, { name: "S. Chalke", role: "BAT", pts: 94 }, { name: "N. Yadav", role: "BAT", pts: 89 },
+        { name: "N. Prasad", role: "AR", pts: 106 }, { name: "A. Sisodia", role: "AR", pts: 92 }, { name: "M. Joshi", role: "AR", pts: 85 },
+        { name: "P. Sisodia", role: "BOWL", pts: 98 }, { name: "V. Sharma", role: "BOWL", pts: 91 }, { name: "S. Gupta", role: "BOWL", pts: 87 }
+      ],
+      "ENG-U19": [
+        { name: "K. Jones", role: "WK", pts: 84 }, { name: "J. Norgrove", role: "WK", pts: 75 },
+        { name: "D. Perrin", role: "BAT", pts: 105 }, { name: "A. Norgrove", role: "BAT", pts: 92 }, { name: "E. O'Neill", role: "BAT", pts: 84 },
+        { name: "T. Brett", role: "AR", pts: 96 }, { name: "C. Pavely", role: "AR", pts: 88 }, { name: "P. Thomas", role: "AR", pts: 81 },
+        { name: "T. Johnson", role: "BOWL", pts: 93 }, { name: "O. Baker", role: "BOWL", pts: 86 }, { name: "A. Corp", role: "BOWL", pts: 82 }
+      ],
+      "IND-W": [
+        { name: "R. Ghosh", role: "WK", pts: 95 }, { name: "Y. Bhatia", role: "WK", pts: 82 },
+        { name: "S. Mandhana", role: "BAT", pts: 118 }, { name: "H. Kaur", role: "BAT", pts: 106 }, { name: "J. Rodrigues", role: "BAT", pts: 97 },
+        { name: "D. Sharma", role: "AR", pts: 115 }, { name: "P. Vastrakar", role: "AR", pts: 92 }, { name: "A. Reddy", role: "AR", pts: 86 },
+        { name: "R. Thakur", role: "BOWL", pts: 99 }, { name: "R. Yadav", role: "BOWL", pts: 94 }, { name: "S. Patil", role: "BOWL", pts: 91 }
+      ],
+      "SA-W": [
+        { name: "S. Jafta", role: "WK", pts: 79 }, { name: "M. Klaas", role: "WK", pts: 74 },
+        { name: "L. Wolvaardt", role: "BAT", pts: 116 }, { name: "T. Brits", role: "BAT", pts: 101 }, { name: "A. Bosch", role: "BAT", pts: 88 },
+        { name: "M. Kapp", role: "AR", pts: 119 }, { name: "N. de Klerk", role: "AR", pts: 96 }, { name: "C. Tryon", role: "AR", pts: 90 },
+        { name: "A. Khaka", role: "BOWL", pts: 93 }, { name: "N. Mlaba", role: "BOWL", pts: 95 }, { name: "T. Sekhukhune", role: "BOWL", pts: 85 }
+      ],
+      "IND": [
+        { name: "R. Pant", role: "WK", pts: 96 }, { name: "S. Samson", role: "WK", pts: 89 },
+        { name: "V. Kohli", role: "BAT", pts: 118 }, { name: "R. Sharma", role: "BAT", pts: 112 }, { name: "S. Yadav", role: "BAT", pts: 104 },
+        { name: "H. Pandya", role: "AR", pts: 115 }, { name: "A. Patel", role: "AR", pts: 94 }, { name: "R. Jadeja", role: "AR", pts: 91 },
+        { name: "J. Bumrah", role: "BOWL", pts: 124 }, { name: "A. Singh", role: "BOWL", pts: 98 }, { name: "K. Yadav", role: "BOWL", pts: 95 }
+      ],
+      "SL": [
+        { name: "K. Mendis", role: "WK", pts: 94 }, { name: "S. Samarawickrama", role: "WK", pts: 81 },
+        { name: "P. Nissanka", role: "BAT", pts: 106 }, { name: "C. Asalanka", role: "BAT", pts: 97 }, { name: "K. Perera", role: "BAT", pts: 88 },
+        { name: "W. Hasaranga", role: "AR", pts: 114 }, { name: "D. Wellalage", role: "AR", pts: 95 }, { name: "K. Mendis (AR)", role: "AR", pts: 92 },
+        { name: "M. Pathirana", role: "BOWL", pts: 102 }, { name: "M. Theekshana", role: "BOWL", pts: 93 }, { name: "A. Fernando", role: "BOWL", pts: 86 }
+      ]
+    };
+
+    // Generates 22 players dynamically for any match (including custom/API teams)
+    function buildMatchSquad(teamA, teamB) {
+      const getRoster = (teamCode) => {
+        if (teamRosters[teamCode]) return teamRosters[teamCode];
+        return [
+          { name: `${teamCode} Keeper 1`, role: "WK", pts: 85 }, { name: `${teamCode} Keeper 2`, role: "WK", pts: 76 },
+          { name: `${teamCode} Opener 1`, role: "BAT", pts: 102 }, { name: `${teamCode} Opener 2`, role: "BAT", pts: 94 }, { name: `${teamCode} Batter 3`, role: "BAT", pts: 88 },
+          { name: `${teamCode} All-Rounder 1`, role: "AR", pts: 105 }, { name: `${teamCode} All-Rounder 2`, role: "AR", pts: 91 }, { name: `${teamCode} All-Rounder 3`, role: "AR", pts: 83 },
+          { name: `${teamCode} Pacer 1`, role: "BOWL", pts: 98 }, { name: `${teamCode} Pacer 2`, role: "BOWL", pts: 90 }, { name: `${teamCode} Spinner 1`, role: "BOWL", pts: 92 }
+        ];
+      };
+      const combined = [
+        ...getRoster(teamA).map(p => ({ ...p, team: teamA })),
+        ...getRoster(teamB).map(p => ({ ...p, team: teamB }))
+      ];
+      return combined.map((p, index) => ({
+        id: index + 1,
+        name: p.name,
+        team: p.team,
+        role: p.role,
+        pts: p.pts,
+        selected: false
+      }));
+    }
+
+    let matches = [
       {
         id: 1, day: "TODAY", dayLabel: "TODAY • LIVE", venue: "MCA Stadium, Pune",
         teamA: "IND-A", teamB: "ENG-A", isLive: true,
@@ -253,30 +336,7 @@
       }
     ];
 
-    const players = [
-      { id: 1, name: "R. Pant", team: "IND", role: "WK", pts: 88, selected: false },
-      { id: 2, name: "J. Inglis", team: "ENG", role: "WK", pts: 74, selected: false },
-      { id: 3, name: "S. Samson", team: "IND", role: "WK", pts: 69, selected: false },
-      { id: 4, name: "P. Salt", team: "ENG", role: "WK", pts: 81, selected: false },
-      { id: 5, name: "V. Kohli", team: "IND", role: "BAT", pts: 112, selected: false },
-      { id: 6, name: "R. Sharma", team: "IND", role: "BAT", pts: 105, selected: false },
-      { id: 7, name: "H. Brook", team: "ENG", role: "BAT", pts: 98, selected: false },
-      { id: 8, name: "S. Yadav", team: "IND", role: "BAT", pts: 99, selected: false },
-      { id: 9, name: "J. Root", team: "ENG", role: "BAT", pts: 84, selected: false },
-      { id: 10, name: "B. Duckett", team: "ENG", role: "BAT", pts: 91, selected: false },
-      { id: 11, name: "H. Pandya", team: "IND", role: "AR", pts: 110, selected: false },
-      { id: 12, name: "L. Livingstone", team: "ENG", role: "AR", pts: 104, selected: false },
-      { id: 13, name: "A. Patel", team: "IND", role: "AR", pts: 86, selected: false },
-      { id: 14, name: "S. Curran", team: "ENG", role: "AR", pts: 89, selected: false },
-      { id: 15, name: "R. Jadeja", team: "IND", role: "AR", pts: 82, selected: false },
-      { id: 16, name: "W. Jacks", team: "ENG", role: "AR", pts: 77, selected: false },
-      { id: 17, name: "J. Bumrah", team: "IND", role: "BOWL", pts: 120, selected: false },
-      { id: 18, name: "J. Archer", team: "ENG", role: "BOWL", pts: 96, selected: false },
-      { id: 19, name: "A. Singh", team: "IND", role: "BOWL", pts: 94, selected: false },
-      { id: 20, name: "M. Wood", team: "ENG", role: "BOWL", pts: 98, selected: false },
-      { id: 21, name: "K. Yadav", team: "IND", role: "BOWL", pts: 90, selected: false },
-      { id: 22, name: "A. Rashid", team: "ENG", role: "BOWL", pts: 87, selected: false }
-    ];
+    let activePlayers = buildMatchSquad("IND-A", "ENG-A");
 
     const trades = [
       { id: 1, q: "Kya IND-A 185+ runs banayegi?", yesPrice: 6.5, noPrice: 3.5, activePos: null },
@@ -284,21 +344,48 @@
       { id: 3, q: "Kya agle 2 over mein wicket girega?", yesPrice: 4.5, noPrice: 5.5, activePos: null }
     ];
 
+    // 2. LIVE CRICKET API INTEGRATION FROM RENDER BACKEND
+    async function syncLiveCricketAPI() {
+      const badge = document.getElementById("apiSyncBadge");
+      const statusEl = document.getElementById("serverStatus");
+      badge.innerText = "🔄 Fetching Live API...";
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/cricket/live`);
+        if (!res.ok) throw new Error("Backend offline");
+        const data = await res.json();
+        statusEl.innerText = "🟢 Server Online: pioneer11-backend.onrender.com";
+
+        if (data.source === "cricapi" && Array.isArray(data.matches) && data.matches.length > 0) {
+          useLiveApiData = true;
+          const upcomingSchedule = matches.filter(m => m.day !== "TODAY");
+          matches = [...data.matches, ...upcomingSchedule];
+          badge.innerText = `✅ Live API Synced (${data.matches.length} matches)`;
+          renderMatches();
+        } else {
+          badge.innerText = "⚡ Live Simulation Active (Add CRICKET_API_KEY on Render for real feed)";
+        }
+      } catch (err) {
+        statusEl.innerText = "🟠 Backend Sleeping / Offline (Local Engine Active)";
+        badge.innerText = "⚡ Local Live Score Mode";
+      }
+    }
+
     function formatOvers(balls) {
       return `${Math.floor(balls / 6)}.${balls % 6}`;
     }
 
     function updateWalletUI() {
+      localStorage.setItem("p11_wallet", walletBalance.toFixed(2));
       document.getElementById("walletDisplay").innerText = `💰 ${walletBalance.toFixed(2)} π`;
     }
 
-    function switchTab(tabName, el) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      if (el) el.classList.add("active");
-      ["matches", "squad", "contests", "mycontests", "trade"].forEach(id => {
-        document.getElementById("tab-" + id).classList.add("hidden");
+    function switchTab(tabName) {
+      document.querySelectorAll("#mainNavTabs .tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.tab === tabName);
       });
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      ["matches", "squad", "contests", "mycontests", "trade"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabName);
+      });
       if (tabName === "mycontests") renderJoinedContests();
     }
 
@@ -310,13 +397,14 @@
     }
 
     async function loginPi() {
+      if (!window.Pi) return alert("Pi Browser mein kholein.");
       try {
         const auth = await Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
         piUser = auth.user;
         document.getElementById("loginBtn").innerText = "@" + piUser.username;
         document.getElementById("userDisplay").innerText = "User: @" + piUser.username;
       } catch (err) {
-        alert("Pi Browser mein kholein ya Sandbox mode check karein: " + err.message);
+        alert("Pi Login Error: " + err.message);
       }
     }
 
@@ -325,7 +413,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ payment })
-      });
+      }).catch(() => {});
     }
 
     function renderMatches() {
@@ -350,8 +438,8 @@
               </div>
             </div>
             <div class="grid-3">
-              <button class="btn btn-blue" onclick="openScoreModal(${m.id})">📺 Live Score</button>
-              <button class="btn btn-purple" onclick="openSquad(${m.id})">👥 Create 11</button>
+              <button class="btn btn-blue" onclick="openScoreModal('${m.id}')">📺 Live Score</button>
+              <button class="btn btn-purple" onclick="openSquad('${m.id}')">👥 Create 11</button>
               <button class="btn" onclick="switchTab('trade')">📈 Trade</button>
             </div>
           </div>
@@ -360,7 +448,8 @@
     }
 
     function openScoreModal(matchId) {
-      const m = matches.find(x => x.id === matchId);
+      const m = matches.find(x => String(x.id) === String(matchId));
+      if (!m) return;
       document.getElementById("modalMatchName").innerText = `${m.teamA} vs ${m.teamB} (${m.dayLabel})`;
       const crr = m.balls > 0 ? ((m.runs / m.balls) * 6).toFixed(2) : "0.00";
       document.getElementById("modalScoreBody").innerHTML = `
@@ -370,9 +459,9 @@
           <div style="color:#fbbf24;margin-top:6px;">Last Ball: ${m.lastBall}</div>
         </div>
         <div style="background:#0f172a;padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px;">
-          <strong style="color:#10b981;">Crease Par Khiladi:</strong><br/>${m.batters}
+          <strong style="color:#10b981;">Match Info:</strong><br/>${m.batters}
         </div>
-        <button class="btn btn-purple" style="width:100%" onclick="closeScoreModal(); openSquad(${m.id});">Is Match Ki Team Banayein</button>
+        <button class="btn btn-purple" style="width:100%" onclick="closeScoreModal(); openSquad('${m.id}');">Is Match Ki Team Banayein</button>
       `;
       document.getElementById("scoreModal").classList.remove("hidden");
     }
@@ -388,36 +477,49 @@
       if (!a || !b) return alert("Dono team ke naam likhein!");
       const isLive = day === "TODAY";
       matches.unshift({
-        id: matches.length + 1, day,
+        id: Date.now(), day,
         dayLabel: isLive ? "TODAY • LIVE" : (day === "TOMORROW" ? "TOMORROW • 7:00 PM" : "DAY 3 • 7:00 PM"),
         venue: "Pioneer Arena", teamA: a, teamB: b, isLive,
         runs: isLive ? 14 : 0, wickets: 0, balls: isLive ? 12 : 0,
         target: isLive ? "1st Innings" : "Scheduled",
         lastBall: isLive ? "2.0 ov: Match Shuru!" : "Contest Open",
-        batters: "Opening Pair on Crease"
+        batters: `${a} vs ${b} Opening Pair`
       });
       document.getElementById("newTeamA").value = "";
       document.getElementById("newTeamB").value = "";
       renderMatches();
     }
 
+    // Loads the exact 22 players for the selected match
     function openSquad(matchId) {
       activeMatchId = matchId;
-      const m = matches.find(x => x.id === matchId);
+      const m = matches.find(x => String(x.id) === String(matchId)) || matches[0];
+      captainId = null;
+      viceCaptainId = null;
+      currentRoleFilter = "ALL";
+      activePlayers = buildMatchSquad(m.teamA, m.teamB);
+
       document.getElementById("squadMatchTitle").innerText = `${m.teamA} vs ${m.teamB}`;
       document.getElementById("contestMatchLabel").innerText = `${m.teamA} vs ${m.teamB}`;
+      document.querySelectorAll("#roleFilterTabs .tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.role === "ALL");
+      });
+
       switchTab("squad");
       renderPlayers();
     }
 
-    function filterRole(role, el) {
+    function filterRole(role) {
       currentRoleFilter = role;
+      document.querySelectorAll("#roleFilterTabs .tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.role === role);
+      });
       renderPlayers();
     }
 
     function togglePlayer(id) {
-      const p = players.find(x => x.id === id);
-      const count = players.filter(x => x.selected).length;
+      const p = activePlayers.find(x => x.id === id);
+      const count = activePlayers.filter(x => x.selected).length;
       if (!p.selected && count >= 11) return alert("Sirf 11 khiladi hi chun sakte hain!");
       p.selected = !p.selected;
       if (!p.selected) {
@@ -440,9 +542,9 @@
     }
 
     function renderPlayers() {
-      const count = players.filter(x => x.selected).length;
+      const count = activePlayers.filter(x => x.selected).length;
       document.getElementById("selectedCount").innerText = `${count} / 11 Selected`;
-      const filtered = currentRoleFilter === "ALL" ? players : players.filter(p => p.role === currentRoleFilter);
+      const filtered = currentRoleFilter === "ALL" ? activePlayers : activePlayers.filter(p => p.role === currentRoleFilter);
       document.getElementById("playerList").innerHTML = filtered.map(p => `
         <div class="player-row ${p.selected ? 'selected' : ''}" onclick="togglePlayer(${p.id})">
           <div>
@@ -460,15 +562,15 @@
     }
 
     function saveSquad() {
-      const count = players.filter(x => x.selected).length;
+      const count = activePlayers.filter(x => x.selected).length;
       if (count !== 11) return alert("11 khiladi poore chunein!");
       if (!captainId || !viceCaptainId) return alert("Captain (C) aur Vice-Captain (VC) chunein!");
       switchTab("contests");
     }
 
     function recordJoinedContest(contestName, amount) {
-      const m = matches.find(x => x.id === activeMatchId);
-      const selected = players.filter(p => p.selected);
+      const m = matches.find(x => String(x.id) === String(activeMatchId)) || matches[0];
+      const selected = activePlayers.filter(p => p.selected);
       const totalPts = selected.reduce((sum, p) => {
         let mult = 1;
         if (p.id === captainId) mult = 2;
@@ -479,10 +581,11 @@
         matchId: m.id, matchName: `${m.teamA} vs ${m.teamB}`,
         contestName, amount, points: totalPts, rank: Math.floor(Math.random() * 12) + 1
       });
+      localStorage.setItem("p11_contests", JSON.stringify(joinedContests));
     }
 
     async function joinContest(amount, contestName) {
-      const selected = players.filter(p => p.selected);
+      const selected = activePlayers.filter(p => p.selected);
       if (selected.length !== 11 || !captainId || !viceCaptainId) {
         alert("Pehle Squad tab mein 11 khiladi, Captain (C) aur Vice-Captain (VC) chunein!");
         return;
@@ -495,7 +598,7 @@
           alert(`Joined! ${contestName} ka Live Score ab 'My Live' tab mein dikhega.`);
           switchTab("mycontests");
         } else {
-          alert("Balance kam hai, Pi Login karein.");
+          alert("Balance kam hai, Pi Login karein ya Free Ad dekhein.");
         }
         return;
       }
@@ -528,7 +631,7 @@
       const box = document.getElementById("joinedContestsList");
       if (joinedContests.length === 0) return;
       box.innerHTML = joinedContests.map(jc => {
-        const m = matches.find(x => x.id === jc.matchId);
+        const m = matches.find(x => String(x.id) === String(jc.matchId)) || matches[0];
         return `
           <div class="trade-box">
             <div class="match-header"><span>${jc.matchName} • ${jc.contestName}</span><span>Rank #${jc.rank}</span></div>
@@ -537,7 +640,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="color:#10b981;font-weight:700;">My Fantasy Pts: ${jc.points}</span>
-              <button class="btn btn-blue" onclick="openScoreModal(${m.id})">Full Scorecard</button>
+              <button class="btn btn-blue" onclick="openScoreModal('${m.id}')">Full Scorecard</button>
             </div>
           </div>
         `;
@@ -576,11 +679,34 @@
       t.activePos = null; updateWalletUI(); renderTrades();
     }
 
-    function watchRewardedAd() {
-      setTimeout(() => { walletBalance += 0.50; updateWalletUI(); alert("+0.50 π Wallet mein jud gaya!"); }, 1000);
+    async function watchRewardedAd() {
+      const adBtn = document.getElementById("adBtn");
+      adBtn.disabled = true;
+      adBtn.innerText = "Loading Ad...";
+      try {
+        if (window.Pi && Pi.Ads) {
+          const isAdReady = await Pi.Ads.isAdReady("rewarded");
+          if (!isAdReady.ready) await Pi.Ads.requestAd("rewarded");
+          const res = await Pi.Ads.showAd("rewarded");
+          if (res.result === "AD_REWARDED") {
+            walletBalance += 0.50;
+            updateWalletUI();
+            alert("+0.50 π Pi Ad Reward Wallet mein jud gaya!");
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 1000));
+          walletBalance += 0.50;
+          updateWalletUI();
+          alert("+0.50 π Test Wallet mein jud gaya!");
+        }
+      } catch (err) {
+        alert("Ad load error: " + err.message);
+      } finally {
+        adBtn.disabled = false;
+        adBtn.innerText = "Watch Pi Ad (+0.50 π)";
+      }
     }
 
-    // Real-time Ball-by-Ball Live Score Engine (Every 3 Seconds)
     const ballOutcomes = [
       { runs: 1, wkt: 0, text: "1 run taken quickly" },
       { runs: 4, wkt: 0, text: "FOUR! Cracked past point" },
@@ -590,25 +716,35 @@
       { runs: 0, wkt: 1, text: "OUT! Clean bowled!" }
     ];
 
+    // Live ticker fallback when external API key isn't active
     setInterval(() => {
-      matches.forEach(m => {
-        if (m.isLive && m.wickets < 10 && m.balls < 120) {
-          const event = ballOutcomes[Math.floor(Math.random() * ballOutcomes.length)];
-          m.balls += 1;
-          m.runs += event.runs;
-          m.wickets += event.wkt;
-          m.lastBall = `${formatOvers(m.balls)} ov: ${event.text}`;
-        }
-      });
-      joinedContests.forEach(jc => { jc.points += Math.floor(Math.random() * 4); });
+      if (!useLiveApiData) {
+        matches.forEach(m => {
+          if (m.isLive && m.wickets < 10 && m.balls < 120) {
+            const event = ballOutcomes[Math.floor(Math.random() * ballOutcomes.length)];
+            m.balls += 1;
+            m.runs += event.runs;
+            m.wickets += event.wkt;
+            m.lastBall = `${formatOvers(m.balls)} ov: ${event.text}`;
+          }
+        });
+      }
+      if (joinedContests.length > 0) {
+        joinedContests.forEach(jc => { jc.points += Math.floor(Math.random() * 4); });
+        localStorage.setItem("p11_contests", JSON.stringify(joinedContests));
+      }
       if (!document.getElementById("tab-matches").classList.contains("hidden")) renderMatches();
       if (!document.getElementById("tab-mycontests").classList.contains("hidden")) renderJoinedContests();
-    }, 3000);
+    }, 3500);
 
+    // Poll Render Backend every 20 seconds for real-time Cricket API updates
+    setInterval(syncLiveCricketAPI, 20000);
+
+    updateWalletUI();
     renderMatches();
     renderPlayers();
     renderTrades();
+    syncLiveCricketAPI();
   </script>
 </body>
 </html>
-
