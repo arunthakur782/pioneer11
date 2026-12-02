@@ -22,7 +22,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--page-bg); color: var(--text-dark); padding-bottom: 78px; max-width: 480px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 25px rgba(0,0,0,0.15); overflow-x: hidden; }
 
-        /* 11 FANTASY OPENING SPLASH ANIMATION */
         #splashScreen {
             position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
             background: radial-gradient(circle at center, #3c096c 0%, #160824 65%, #090310 100%);
@@ -53,7 +52,6 @@
         @keyframes loadBar { 100% { width: 100%; } }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Top Header */
         .top-header { background: linear-gradient(135deg, #160824, #2b0f47); color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(181,23,158,0.4); }
         .brand-box { display: flex; align-items: center; gap: 8px; }
         .brand-title { font-size: 16px; font-weight: 800; background: linear-gradient(90deg, #fff, #e0aaff, #ffb703); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.4px; }
@@ -63,29 +61,25 @@
         .wallet-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,183,3,0.5); border-radius: 20px; padding: 4px 10px; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--gold); cursor: pointer; }
         .wallet-btn { background: linear-gradient(135deg, #ff6b00, #ff9e00); border: none; color: #fff; border-radius: 12px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-        /* Main Category Strip */
         .mode-strip { background: #1c0c2e; display: flex; justify-content: space-around; padding: 8px 4px; border-bottom: 2px solid #2e144d; }
         .mode-item { color: #b8a3cc; font-size: 11px; font-weight: 700; text-align: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 3px; }
         .mode-item.active { color: #fff; background: linear-gradient(135deg, rgba(123,44,191,0.6), rgba(181,23,158,0.45)); border-bottom: 2px solid var(--gold); }
         .mode-icon { font-size: 16px; }
 
-        /* Promo Banner */
         .promo-banner { margin: 10px 12px; background: linear-gradient(135deg, #240046, #5a189a, #9d4edd); border-radius: 12px; padding: 11px 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(90,24,154,0.3); border: 1px solid rgba(255,183,3,0.35); }
         .promo-banner h4 { color: var(--gold); font-size: 13px; margin-bottom: 2px; }
         .promo-banner p { font-size: 11px; color: #f3e8ff; }
         .ad-watch-btn { background: var(--gold); color: #1a0929; border: none; padding: 7px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; white-space: nowrap; }
 
-        /* Live Joined Match Score Strip */
         .live-score-bar { margin: 0 12px 10px; background: #190b28; color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 12px; border-left: 4px solid #22c55e; }
         .live-score-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
         .live-dot { display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 5px; animation: pulse 1.2s infinite; }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-        /* Sport Tabs & 3-Day Schedule Filter */
         .sport-tabs { background: #fff; display: flex; border-bottom: 1px solid #e5e7eb; padding: 0 10px; }
         .sport-tab { flex: 1; text-align: center; padding: 11px 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; }
         .sport-tab.active { color: var(--purple-main); border-bottom-color: var(--purple-main); }
-        
+
         .day-strip { display: flex; gap: 6px; padding: 10px 12px 4px; overflow-x: auto; }
         .day-pill { flex: 1; text-align: center; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px 4px; font-size: 11px; font-weight: 800; color: #555; cursor: pointer; }
         .day-pill.active { background: #2b0f47; color: #ffb703; border-color: #2b0f47; }
@@ -94,7 +88,6 @@
         .filter-pill { cursor: pointer; padding-bottom: 3px; }
         .filter-pill.active { color: var(--red); border-bottom: 2px solid var(--red); }
 
-        /* Match Cards */
         .match-list { padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
         .match-card { background: var(--card-bg); border-radius: 14px; padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e9ecef; cursor: pointer; transition: transform 0.15s; }
         .match-card:active { transform: scale(0.985); }
@@ -112,11 +105,9 @@
         .prize-tag { color: #b45309; display: flex; align-items: center; gap: 5px; }
         .trade-badge { background: linear-gradient(135deg, #7b2cbf, #b5179e); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; }
 
-        /* Sections */
         .section-box { padding: 12px; display: none; }
         .section-box.active { display: block; }
 
-        /* COM11 / Prediction & Live Trading Cards */
         .trade-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
         .trade-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--purple-main); margin-bottom: 6px; }
         .trade-q { font-size: 14px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
@@ -129,12 +120,10 @@
         .position-card { background: #1e0f2e; color: #fff; border-radius: 12px; padding: 12px; margin-top: 10px; border-left: 4px solid var(--gold); }
         .exit-btn { background: var(--gold); color: #12091c; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; margin-top: 8px; }
 
-        /* Admin Add Match Form */
         .form-group { margin-bottom: 10px; }
         .form-group label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #444; }
         .form-group input, .form-group select { width: 100%; padding: 9px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; }
 
-        /* Fullscreen Dream11 Style Contest & 22->11 Team Builder Modal */
         .modal { display: none; position: fixed; inset: 0; background: #f3f4f8; z-index: 250; max-width: 480px; margin: 0 auto; flex-direction: column; height: 100vh; }
         .modal.open { display: flex; }
         .modal-top { background: linear-gradient(135deg, #160824, #2b0f47); color: #fff; padding: 12px 14px; }
@@ -150,7 +139,6 @@
         .r-tab.active { color: var(--red); border-bottom-color: var(--red); background: #fff5f5; }
         .modal-body { flex: 1; overflow-y: auto; padding: 12px; padding-bottom: 80px; }
 
-        /* Mega Contest Card */
         .contest-card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .contest-tag { font-size: 10px; font-weight: 800; color: #7b2cbf; background: #f3e8ff; padding: 2px 8px; border-radius: 5px; display: inline-block; margin-bottom: 6px; }
         .contest-row { display: flex; justify-content: space-between; align-items: center; }
@@ -159,14 +147,12 @@
         .spots-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #f59e0b); }
         .contest-foot { display: flex; justify-content: space-between; font-size: 11px; color: #666; font-weight: 600; }
 
-        /* Player Selection Row (22 Players) */
         .player-row { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 8px; }
         .player-row.selected { border: 1.5px solid var(--purple-main); background: #f5ebff; }
         .p-team-tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; color: #fff; margin-right: 5px; }
         .select-btn { background: var(--purple-main); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
         .player-row.selected .select-btn { background: var(--red); }
 
-        /* Captain & Vice-Captain Selector */
         .cvc-row { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #e5e7eb; }
         .cvc-btns { display: flex; gap: 8px; }
         .cvc-btn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #ccc; background: #fff; font-weight: 900; font-size: 12px; cursor: pointer; }
@@ -177,7 +163,6 @@
         .primary-action { flex: 1; background: linear-gradient(135deg, #7b2cbf, #b5179e); color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
         .primary-action:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* Bottom Navigation */
         .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #e5e7eb; z-index: 150; }
         .nav-item { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); cursor: pointer; flex: 1; }
         .nav-item.active { color: var(--purple-main); }
@@ -186,7 +171,6 @@
 </head>
 <body>
 
-    <!-- 11 FANTASY OPENING ANIMATION SPLASH -->
     <div id="splashScreen">
         <div class="splash-logo-wrap">
             <div class="splash-ring"></div>
@@ -214,7 +198,6 @@
         <div class="splash-loader"><div class="splash-bar"></div></div>
     </div>
 
-    <!-- Top Header -->
     <div class="top-header">
         <div class="brand-box">
             <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -238,7 +221,6 @@
         </div>
     </div>
 
-    <!-- Top Mode Switcher -->
     <div class="mode-strip">
         <div class="mode-item active" onclick="switchView('fantasy', this)"><span class="mode-icon">🏏</span>Fantasy (22→11)</div>
         <div class="mode-item" onclick="switchView('predictions', this)"><span class="mode-icon">🎯</span>COM11 Predict</div>
@@ -246,7 +228,6 @@
         <div class="mode-item" onclick="switchView('rewards', this)"><span class="mode-icon">🎁</span>Ad Rewards</div>
     </div>
 
-    <!-- Champions Club & Rewarded Ad Banner -->
     <div class="promo-banner">
         <div>
             <h4>MEGA CONTESTS &amp; LIVE PREDICTIONS</h4>
@@ -255,9 +236,7 @@
         <button class="ad-watch-btn" onclick="watchRewardedAd('Entry Bonus')">▶ Watch Ad</button>
     </div>
 
-    <!-- 1. HOME / FANTASY VIEW -->
     <div id="view-fantasy" class="section-box active" style="padding:0;">
-        <!-- Live Auto-Updating Scorecard for Joined Match / Contest -->
         <div class="live-score-bar" id="joinedLiveScoreBox">
             <div class="live-score-top">
                 <div><span class="live-dot"></span><strong id="liveMatchTitle">LIVE: IND vs AUS</strong></div>
@@ -272,7 +251,6 @@
             <div class="sport-tab" onclick="filterSport('kabaddi', this)">🤼 Kabaddi</div>
         </div>
 
-        <!-- 3-DAY MATCH SCHEDULE FILTER (TODAY, TOMORROW, DAY 3) -->
         <div class="day-strip">
             <div class="day-pill active" onclick="filterDay('ALL', this)">All 3 Days</div>
             <div class="day-pill" onclick="filterDay('Today', this)">Day 1: Today</div>
@@ -289,14 +267,12 @@
         <div class="match-list" id="matchListContainer"></div>
     </div>
 
-    <!-- 2. COM11 / DREAM11 SEPARATE MATCH PREDICTION EXCHANGE -->
     <div id="view-predictions" class="section-box">
         <h3 style="margin-bottom:4px;font-size:15px;">🎯 Match Prediction Exchange (COM11 Style)</h3>
         <p style="font-size:11px;color:#666;margin-bottom:10px;">Match winner, Toss, Session runs aur Player performance par Yes/No trade karein.</p>
         <div id="predictionMarketsList"></div>
     </div>
 
-    <!-- 3. LIVE TRADING & MID-MATCH EXIT VIEW -->
     <div id="view-trading" class="section-box">
         <h3 style="margin-bottom:8px;font-size:15px;">📈 Live Opinion Trading (Mid-Match Exit)</h3>
         <div id="tradingQuestions"></div>
@@ -306,7 +282,6 @@
         </div>
     </div>
 
-    <!-- 4. MY MATCHES & JOINED MEGA CONTESTS WITH LIVE SCORE -->
     <div id="view-mymatches" class="section-box">
         <h3 style="margin-bottom:10px;font-size:15px;">🏟️ My Joined Mega Contests &amp; Live Match Tracker</h3>
         <div id="joinedMatchesList">
@@ -314,7 +289,6 @@
         </div>
     </div>
 
-    <!-- 5. REWARDS VIEW -->
     <div id="view-rewards" class="section-box">
         <h3 style="margin-bottom:10px;font-size:15px;">🎁 Ad Revenue &amp; Pioneer Rewards</h3>
         <div class="trade-card">
@@ -323,7 +297,6 @@
         </div>
     </div>
 
-    <!-- 6. ADD NEW 3-DAY MATCH VIEW (ADMIN / ORGANIZER) -->
     <div id="view-addmatch" class="section-box">
         <h3 style="margin-bottom:8px;font-size:15px;">➕ Add New Match (3-Day Schedule Update)</h3>
         <div class="trade-card">
@@ -381,7 +354,6 @@
         </div>
     </div>
 
-    <!-- FULLSCREEN DREAM11 STYLE CONTESTS + 22->11 TEAM BUILDER MODAL -->
     <div class="modal" id="matchModal">
         <div class="modal-top">
             <div class="modal-top-row">
@@ -391,7 +363,6 @@
                 </div>
                 <button onclick="closeModal()" style="border:none;background:rgba(255,255,255,0.2);color:#fff;padding:6px 11px;border-radius:8px;font-weight:800;cursor:pointer;">✕ Close</button>
             </div>
-            <!-- 11-Player Selection Counter & Credits -->
             <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:8px;color:#ffb703;font-weight:700;">
                 <span>Players: <strong id="selCount">0</strong>/11</span>
                 <span id="teamSplitCount">T1: 0 | T2: 0</span>
@@ -400,14 +371,12 @@
             <div class="progress-pills" id="elevenPills"></div>
         </div>
 
-        <!-- Modal Tabs: 1. Mega Contests | 2. Create 11 Team | 3. C & VC (2x / 1.5x) -->
         <div class="modal-tabs">
             <div class="m-tab active" id="tab-contests" onclick="switchModalStep('contests')">1. Mega Contests</div>
             <div class="m-tab" id="tab-team" onclick="switchModalStep('team')">2. Select 11 (22)</div>
             <div class="m-tab" id="tab-cvc" onclick="switchModalStep('cvc')">3. C &amp; VC (2x)</div>
         </div>
 
-        <!-- Role Filter (Only visible on Step 2) -->
         <div class="role-tabs" id="roleFilterBar" style="display:none;">
             <div class="r-tab active" onclick="filterRole('ALL', this)">ALL (22)</div>
             <div class="r-tab" onclick="filterRole('WK', this)">WK</div>
@@ -417,11 +386,9 @@
         </div>
 
         <div class="modal-body" id="modalBodyContent"></div>
-
         <div class="modal-footer" id="modalFooterBar"></div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchView('fantasy', this)"><span class="nav-icon">🏆</span>Home</div>
         <div class="nav-item" onclick="switchView('predictions', this)"><span class="nav-icon">🎯</span>Predict</div>
@@ -430,14 +397,12 @@
     </div>
 
     <script>
-        // Hide 11 Fantasy Splash Screen after 2.4 seconds
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('splashScreen').classList.add('hide');
             }, 2400);
         });
 
-        // Pi SDK Init & Auto User Auth
         if (window.Pi) {
             try {
                 Pi.init({ version: "2.0", sandbox: true });
@@ -457,25 +422,23 @@
         let modalStep = 'contests';
         let activeRoleFilter = 'ALL';
         let selectedContest = null;
-        let selectedPlayers = []; // Max 11 out of 22
+        let selectedPlayers = [];
         let captainName = '';
         let viceCaptainName = '';
         let activePositions = [];
         let joinedContests = [];
 
-        // Live Score Tracking State (Updates every 4 seconds for active joined match)
         let activeLiveScore = {
             matchTitle: 'IND vs AUS',
             sport: 'cricket',
             runs: 184,
             wickets: 3,
-            balls: 110, // 18.2 overs
+            balls: 110,
             t1: 'IND',
             t2: 'AUS',
             fantasyPts: 412.5
         };
 
-        // 3-Day Match Schedule (Today, Tomorrow, Day 3) + 22-Player Squads + Mega Contests
         const matchesData = [
             {
                 id: 1, sport: 'cricket', day: 'Today', tag: 'soon', league: 'ODI • BAN in SA, 3rd ODI', toss: 'Lineups Out (22)',
@@ -647,7 +610,6 @@
             }
         ];
 
-        // COM11 / Dream11 Separate Match Predictions
         const predictionMarkets = [
             { id: 'P1', match: 'IND vs AUS • LIVE T20', pool: '1,450 π ($435)', q: 'Kya India 20 overs mein 205+ runs banayegi?', yesPct: 68, yesCost: 1.4, yesWin: 2.0, noCost: 1.4, noWin: 2.9 },
             { id: 'P2', match: 'SA vs BAN • 3rd ODI', pool: '980 π ($294)', q: 'Kya South Africa aaj ka 3rd ODI match jeetegi?', yesPct: 74, yesCost: 1.5, yesWin: 1.95, noCost: 1.5, noWin: 3.1 },
@@ -707,7 +669,6 @@
             `).join('');
         }
 
-        // Single-Source Countdown Timer
         setInterval(() => {
             matchesData.forEach(m => {
                 if (m.seconds > 0) m.seconds--;
@@ -716,7 +677,6 @@
             });
         }, 1000);
 
-        // Live Auto-Updating Scorecard (Runs every 4 seconds for active/joined match)
         setInterval(() => {
             const addRuns = [0, 1, 2, 4, 6, 1][Math.floor(Math.random() * 6)];
             activeLiveScore.runs += addRuns;
@@ -767,7 +727,6 @@
             if (target) target.classList.add('active');
         }
 
-        /* ADD NEW MATCH TO 3-DAY SCHEDULE */
         function addNewMatch() {
             const sport = document.getElementById('newSport').value;
             const day = document.getElementById('newMatchDay').value;
@@ -779,7 +738,6 @@
             const time = document.getElementById('newTime').value.trim() || '7:30 PM';
             const prize = document.getElementById('newPrize').value.trim() || '2,000 π ($600+)';
 
-            // Generate 22-player squad automatically for the new match
             const roles = ['WK', 'WK', 'BAT', 'BAT', 'BAT', 'AR', 'AR', 'BOWL', 'BOWL', 'BOWL', 'BOWL'];
             const squad22 = [];
             for (let i = 1; i <= 11; i++) {
@@ -811,7 +769,6 @@
             alert(`✅ ${t1} vs ${t2} match (${day}) ke 3-Day schedule mein add ho gaya hai!`);
         }
 
-        /* DREAM11 STYLE CONTESTS + 22->11 TEAM CREATION */
         function openMatchModal(id) {
             selectedMatch = matchesData.find(m => m.id === id);
             selectedContest = selectedMatch.contests[0];
@@ -966,7 +923,6 @@
             balance -= selectedContest.fee;
             updateBalanceUI();
 
-            // Activate Live Scorecard specifically for the match user just joined!
             activeLiveScore = {
                 matchTitle: `${selectedMatch.t1} vs ${selectedMatch.t2}`,
                 sport: selectedMatch.sport,
@@ -1012,7 +968,6 @@
             `).join('');
         }
 
-        /* RENDER COM11 SEPARATE PREDICTIONS */
         function renderPredictionMarkets() {
             document.getElementById('predictionMarketsList').innerHTML = predictionMarkets.map(p => `
                 <div class="trade-card">
@@ -1031,9 +986,48 @@
             `).join('');
         }
 
-        /* RENDER LIVE TRADING & MID-MATCH EXIT */
         function renderTradeMarkets() {
-            document.getElementById('tradingQuestions').innerH
+            document.getElementById('tradingQuestions').innerHTML = tradeMarkets.map(t => `
+                <div class="trade-card">
+                    <div class="trade-header"><span>${t.match}</span><span>Mid-Match Exit Open</span></div>
+                    <div class="trade-q">${t.q}</div>
+                    <div class="trade-btns">
+                        <button class="btn-yes" onclick="placeTrade('${t.q}', 'YES', ${t.yesPrice}, ${t.yesReturn})">YES • ${t.yesPrice} π (Win ${t.yesReturn} π)</button>
+                        <button class="btn-no" onclick="placeTrade('${t.q}', 'NO', ${t.noPrice}, ${t.noReturn})">NO • ${t.noPrice} π (Win ${t.noReturn} π)</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function placeTrade(question, side, entryCost, maxWin) {
+            if (balance < entryCost) return alert('Wallet mein Pi balance kam hai! Upar +Add par click karein.');
+            balance -= entryCost;
+            updateBalanceUI();
+
+            const liveExitValue = +(entryCost * 1.25).toFixed(2);
+            activePositions.push({
+                id: Date.now(),
+                question,
+                side,
+                entryCost,
+                liveExitValue,
+                maxWin
+            });
+            renderActivePositions();
+            alert(`✅ ${side} position (${entryCost} π) open ho gayi hai! Aap "Live Exit Trade" tab mein jakar kabhi bhi exit kar sakte hain.`);
+        }
+
+        function renderActivePositions() {
+            const container = document.getElementById('activePositionsList');
+            if (!activePositions.length) {
+                container.innerHTML = `<p style="font-size:12px;color:#6c757d;">Abhi koi active position nahi hai. Upar YES ya NO par click karke entry lein.</p>`;
+                return;
+            }
+            container.innerHTML = activePositions.map((pos, idx) => `
+                <div class="position-card">
+                    <div style="font-size:11px;color:#ffb703;font-weight:800;">${pos.side} POSITION • Entry: ${pos.entryCost} π</div>
+                    <div style="font-size:13px;font-weight:700;margin:4px 0;">${pos.question}</div>
+                    <div style="font-size:12px;color:#86efac;">Current Exit Value: <strong>${pos.liveExitValue} π</strong> (Max Win: ${pos.maxWin} π)</div>
 ...
 
 [Message clipped]  View entire message
