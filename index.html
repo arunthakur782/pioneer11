@@ -1293,10 +1293,41 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Fullscreen Splash Screen */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #090b10;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #splashVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
-  <div class="app-container">
+  <!-- Fullscreen Opening Splash Screen -->
+  <div id="splashScreen">
+    <video
+      id="splashVideo"
+      src="gemini_generated_video_fb6356e0.mp4"
+      autoplay
+      muted
+      playsinline
+    ></video>
+  </div>
+
+  <div class="app-container" id="mainAppContainer" style="display:none;">
     <!-- Top Header with Pioneer 11 Logo (gemini_generated_video_fb6356e0.mp4) -->
     <header class="top-header">
       <div class="brand">
@@ -3388,6 +3419,25 @@
         renderLiveScoreCard();
       }
     }, 4000);
+
+    // Splash Screen Logic
+    (function initSplashScreen() {
+      const splash = document.getElementById('splashScreen');
+      const video = document.getElementById('splashVideo');
+      const mainApp = document.getElementById('mainAppContainer');
+      let finished = false;
+
+      function showMainApp() {
+        if (finished) return;
+        finished = true;
+        splash.style.display = 'none';
+        mainApp.style.display = 'flex';
+      }
+
+      video.addEventListener('ended', showMainApp);
+      video.addEventListener('error', showMainApp);
+      setTimeout(showMainApp, 10000);
+    })();
 
     // Boot App
     updateHeaderAndBadges();
